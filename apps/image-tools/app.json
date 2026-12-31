@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Image Tools",
+    "slug": "image-tools",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.imagetools",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.imagetools",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

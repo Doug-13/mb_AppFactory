@@ -1,0 +1,18 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {moneyCents,parseDecimal,totals,escapeHtml,quoteHtml}=require('../packages/core');
+const item=(description='Serviço',quantity='1',unitPrice='100,00')=>({description,quantity,unitPrice});
+test('centavos exatos',()=>{assert.equal(moneyCents('0,01'),1);assert.equal(moneyCents('19.90'),1990);assert.equal(moneyCents('0'),0);});
+test('decimal com vírgula',()=>assert.equal(parseDecimal('1,250'),1.25));
+test('subtotal, desconto e total',()=>{const t=totals([item('A','2','10,25'),item('B','1,5','20,00')],'10');assert.deepEqual([t.subtotal,t.discountCents,t.total],[5050,505,4545]);});
+test('arredondamento por linha',()=>assert.equal(totals([item('A','0,5','0,01')]).total,1));
+test('desconto 100%',()=>assert.equal(totals([item()],'100').total,0));
+test('desconto fracionado',()=>assert.equal(totals([item()],'12,5').total,8750));
+test('valores extremos',()=>assert.equal(totals([item('A','1000','9999999,99')],'33,333').total,666669999333));
+for(const v of ['-1','Infinity','1e3','1,234','1.000,00','', '10000000'])test('preço inválido '+JSON.stringify(v),()=>assert.throws(()=>moneyCents(v)));
+for(const q of ['0','-1','Infinity','1e4','1,0001',''])test('quantidade inválida '+JSON.stringify(q),()=>assert.throws(()=>totals([item('A',q)])));
+test('campos obrigatórios',()=>{assert.throws(()=>totals([item(' ')]));assert.throws(()=>totals([]));});
+test('desconto acima de 100',()=>assert.throws(()=>totals([item()],'101')));
+test('limite por linha e subtotal',()=>{assert.throws(()=>totals([item('A','9999999','9999999')]));assert.throws(()=>totals([item('A','1000','9999999'),item('B','1000','9999999')]));});
+test('HTML escapa caracteres',()=>assert.equal(escapeHtml('<a x="1">&\''),'&lt;a x=&quot;1&quot;&gt;&amp;&#39;'));
+test('PDF inclui valores e escapa campos',()=>{const html=quoteHtml({number:'0001',client:'<script>alert(1)</script>',date:'31/12/2026',validity:'15 dias',notes:'<img>',discount:'10',items:[item('Serviço','2','50')]},{name:'D & M',contact:'(51) 9999'});assert.ok(html.includes('D &amp; M'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(html.includes('90,00'));assert.ok(html.includes('0001'));});

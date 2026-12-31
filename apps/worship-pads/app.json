@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Worship Pads",
+    "slug": "worship-pads",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.worshippads",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.worshippads",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

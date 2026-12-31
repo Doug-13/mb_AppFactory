@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Compra Inteligente",
+    "slug": "compra-inteligente",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.comprainteligente",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.comprainteligente",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

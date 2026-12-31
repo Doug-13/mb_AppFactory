@@ -1,0 +1,12 @@
+[
+ {"slug":"orcamento-pro","name":"Orçamento Pro","color":"#2259B2","description":"Orçamentos, clientes e documentos profissionais.","status":"mvp"},
+ {"slug":"pdf-pocket","name":"PDF Pocket","color":"#2463B8","description":"Conversão e organização de documentos PDF.","status":"base"},
+ {"slug":"image-tools","name":"Image Tools","color":"#7250B5","description":"Compressão e conversão de imagens.","status":"base"},
+ {"slug":"minha-rotina","name":"Minha Rotina","color":"#168060","description":"Organização de hábitos e tarefas.","status":"base"},
+ {"slug":"focus-time","name":"Focus Time","color":"#187A75","description":"Temporizador e sessões de concentração.","status":"base"},
+ {"slug":"estuda-facil","name":"Estuda Fácil","color":"#5661BC","description":"Flashcards e revisão de conteúdos.","status":"base"},
+ {"slug":"construcalc","name":"ConstruCalc","color":"#B95015","description":"Estimativas de materiais de construção.","status":"base"},
+ {"slug":"compra-inteligente","name":"Compra Inteligente","color":"#217B52","description":"Listas e planejamento de compras.","status":"base"},
+ {"slug":"minhas-horas","name":"Minhas Horas","color":"#087C86","description":"Controle pessoal de jornada.","status":"base"},
+ {"slug":"worship-pads","name":"Worship Pads","color":"#7359BA","description":"Pads ambientes e ferramentas de áudio.","status":"base"}
+]

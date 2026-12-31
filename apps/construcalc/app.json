@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "ConstruCalc",
+    "slug": "construcalc",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.construcalc",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.construcalc",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Minha Rotina",
+    "slug": "minha-rotina",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.minharotina",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.minharotina",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Focus Time",
+    "slug": "focus-time",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.focustime",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.focustime",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

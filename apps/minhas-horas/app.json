@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Minhas Horas",
+    "slug": "minhas-horas",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.douglasmello.appfactory.minhashoras",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.minhashoras",
+      "buildNumber": "1"
+    },
+    "plugins": []
+  }
+}

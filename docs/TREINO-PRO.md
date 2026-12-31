@@ -10,6 +10,16 @@ Substitui a ficha de papel da academia. Funciona sem conta, sem servidor e sem i
 
 O modo pode ser trocado em Ajustes sem perder dados.
 
+## Primeira abertura
+Três telas de apresentação, que podem ser puladas, e a escolha entre aluno e professor.
+- **Aluno:** nome e objetivo, como começar (receber do professor, modelo A e B ou do zero) e dias de treino com lembrete.
+- **Professor ou academia:** nome, resumo em três passos e atalho para cadastrar o primeiro aluno.
+
+Nada é gravado antes do fim, então dá para voltar e mudar as respostas.
+
+## Marca
+O logo é um T formado por uma barra com anilhas. O original está em `apps/treino-pro/assets/logo.svg`. A cor aparece em `BRAND` (src/theme.ts), nos PNGs de assets e na cor da notificação em app.json.
+
 ## Regras
 - O próximo treino é o seguinte ao último concluído (A, B, A...). Fazer outro treino é permitido, e a sequência continua a partir dele. Treinos sem exercícios são pulados.
 - As letras vêm da posição na lista, até o G. O histórico guarda a letra do dia.

@@ -5,7 +5,8 @@ Uma conta serve para todos os apps. É opcional: cada app continua funcionando s
 ![Telas da conta no Treino Pro](imagens/conta.png)
 
 ## O que faz hoje
-- Entrar com Google ou com um código enviado por e-mail, sem senha.
+- Entrar com Google, sem senha. No Treino Pro, a tela aparece uma vez ao abrir o app, com a opção de continuar sem conta. Depois, a conta fica em Ajustes.
+- Entrar com um código enviado por e-mail (pronto, mas desligado).
 - Sair e excluir a conta dentro do app.
 - Manter a pessoa conectada quando não há internet.
 

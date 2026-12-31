@@ -1,7 +1,7 @@
 # Changelog
 
 ## Não lançado
-- Novo pacote packages/account: conta única e opcional para todos os apps, com Google ou código por e-mail, pelo Supabase. Integrado ao Treino Pro e escondido até ser configurado (docs/CONTA.md).
+- Novo pacote packages/account: conta única e opcional para todos os apps, com Google ou código por e-mail, pelo Supabase. No Treino Pro, tela de login na abertura, que pode ser pulada (docs/CONTA.md).
 - Novo app Treino Pro: alunos, medidas, treinos A a G em sequência, treino em andamento com descanso, histórico, gráficos e troca de dados entre professor e aluno por código.
 - Desenhos originais dos exercícios do Treino Pro, parados nas listas e em movimento no treino.
 - Treino Pro: lembretes de treino, medidas e fim do descanso, e tema do aparelho, claro ou escuro.

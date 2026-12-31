@@ -19,3 +19,4 @@ export function planLine(e:PlanExercise){
   return `${e.sets} × ${amount}`+(e.load?` · ${formatNumber(e.load)} kg`:'');
 }
 export function entryLine(e:DoneEntry){return e.sets.map(s=>(s.load?formatNumber(s.load)+' kg × ':'')+(e.timed?seconds(s.reps):formatNumber(s.reps)+(s.load?'':' rep'))).join(', ');}
+export const timeLabel=(minutes:number)=>`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;

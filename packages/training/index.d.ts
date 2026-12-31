@@ -52,3 +52,5 @@ export type Shape =
   |{kind:'arc';from:[number,number];via:[number,number];to:[number,number];w:number;c:ShapeColor};
 export function figure(name:string,t?:number):Shape[]|null;
 export function bodyMap(groups:string[]):Shape[];
+export function trainingReminders(settings:{days:number[];time:number},sessions:Session[],now?:number,weeks?:number):number[];
+export function measureReminder(every:number,measures:Measure[],time:number,now?:number):number|null;

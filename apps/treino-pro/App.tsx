@@ -28,6 +28,9 @@ import {TipsPage} from './src/screens/Tips';
 import {ActivityForm} from './src/screens/ActivityForm';
 import {YearReport} from './src/screens/YearReport';
 import {StepsPage} from './src/screens/Steps';
+import {Gyms} from './src/screens/Gyms';
+import {GymPanel} from './src/screens/GymPanel';
+import {GymStudent} from './src/screens/GymStudent';
 import {PostScreen} from './src/screens/PostScreen';
 import {StepsProvider} from './src/steps';
 
@@ -51,6 +54,9 @@ function Main(){
   if(route?.name==='settings')return <Settings/>;
   if(route?.name==='reminders')return <Reminders/>;
   if(route?.name==='tips')return <TipsPage/>;
+  if(route?.name==='gyms')return <Gyms/>;
+  if(route?.name==='gym')return <GymPanel id={route.id}/>;
+  if(route?.name==='gymStudent')return <GymStudent gym={route.gym} user={route.user}/>;
   if(route?.name==='profile'&&(route.create||student))return <Profile create={!!route.create}/>;
   if(student){
     if(route?.name==='workout')return <WorkoutEditor index={route.index}/>;

@@ -48,7 +48,7 @@ Uma conta serve para todos os apps. Usa o Supabase, em um só projeto para a fá
 - **Aviso esperado no Supabase:** o verificador de segurança aponta que quem está conectado pode executar `delete_my_account`. É intencional: a função não recebe parâmetros e só apaga a conta de quem chama.
 - **Google pelo navegador**, e não pela biblioteca nativa: um único cliente OAuth atende todos os apps, sem cadastrar a assinatura de cada um.
 - **Sessão no cofre do aparelho** (expo-secure-store), dividida em partes por causa do limite de 2048 bytes por item.
-- **Papéis de academia, professor e aluno não ficam na conta.** A mesma pessoa pode ser professora em uma academia e aluna em outra, então o papel pertencerá ao vínculo com a academia, em tabela própria com RLS.
+- **Papéis de academia, professor e aluno não ficam na conta.** A mesma pessoa pode ser professora em uma academia e aluna em outra, então o papel pertence ao vínculo com a academia (veja [ACADEMIAS.md](ACADEMIAS.md)).
 
 ## Falta antes de publicar
 - Publicar o app no Google Cloud, com página inicial e política de privacidade.

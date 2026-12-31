@@ -3,6 +3,8 @@
 ## Não lançado
 - Novo app Treino Pro: alunos, medidas, treinos A a G em sequência, treino em andamento com descanso, histórico, gráficos e troca de dados entre professor e aluno por código.
 - Desenhos originais dos exercícios do Treino Pro, parados nas listas e em movimento no treino.
+- Treino Pro: lembretes de treino, medidas e fim do descanso, e tema do aparelho, claro ou escuro.
+- Novos pacotes packages/reminders e packages/appearance, para usar em qualquer app.
 - Novo pacote packages/training com as regras do Treino Pro e testes.
 - packages/database: função removeKey.
 

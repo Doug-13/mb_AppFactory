@@ -211,5 +211,26 @@ function applyProgress(student, progress) {
   const sessions = merge(student.sessions,progress.sessions), measures = merge(student.measures,progress.measures);
   return {student:{...student,sessions,measures},added:sessions.length-student.sessions.length+measures.length-student.measures.length};
 }
+/** Horários dos próximos lembretes de treino. Pula hoje se a pessoa já treinou. Dias: 0 = segunda, 6 = domingo. */
+function trainingReminders({days,time}, sessions, now = Date.now(), weeks = 4) {
+  if (!days.length) return [];
+  const today = new Date(now); today.setHours(0,0,0,0);
+  const trained = sessions.some(s=>s.finishedAt>=today.getTime()&&s.finishedAt<=now);
+  const out = [];
+  for (let i=0;i<weeks*7;i++) {
+    const at = new Date(today.getFullYear(),today.getMonth(),today.getDate()+i,Math.floor(time/60),time%60);
+    if (days.includes((at.getDay()+6)%7) && at.getTime()>now && !(i===0&&trained)) out.push(at.getTime());
+  }
+  return out;
+}
+/** Próximo lembrete de medidas, contado a partir da última medição. */
+function measureReminder(every, measures, time, now = Date.now()) {
+  if (!every || !measures.length) return null;
+  const last = new Date(measures.reduce((m,x)=>Math.max(m,x.at),0));
+  for (let k=1;;k++) {
+    const at = new Date(last.getFullYear(),last.getMonth(),last.getDate()+every*k,Math.floor(time/60),time%60).getTime();
+    if (at>now) return at;
+  }
+}
 const {figure,bodyMap}=require('./figures');
-module.exports={figure,bodyMap,METRICS,LIBRARY,TIMED,MAX_WORKOUTS,MAX_EXERCISES,newId,letterOf,parseNumber,formatNumber,emptyStudent,newExercise,templateAB,nextWorkoutIndex,lastEntry,startSession,finishSession,newRecords,volume,countSets,loadHistory,trainedExercises,weekStart,weekDays,weeklyCounts,metricHistory,bmi,encodePlan,encodeProgress,decodeCode,applyPlan,applyProgress};
+module.exports={trainingReminders,measureReminder,figure,bodyMap,METRICS,LIBRARY,TIMED,MAX_WORKOUTS,MAX_EXERCISES,newId,letterOf,parseNumber,formatNumber,emptyStudent,newExercise,templateAB,nextWorkoutIndex,lastEntry,startSession,finishSession,newRecords,volume,countSets,loadHistory,trainedExercises,weekStart,weekDays,weeklyCounts,metricHistory,bmi,encodePlan,encodeProgress,decodeCode,applyPlan,applyProgress};

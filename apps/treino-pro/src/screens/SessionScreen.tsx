@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {Pressable,TextInput,Vibration,View} from 'react-native';
+import {AppState,Pressable,TextInput,Vibration,View} from 'react-native';
 import {useKeepAwake} from 'expo-keep-awake';
 import {finishSession,lastEntry,parseNumber} from '@appfactory/training';
 import type {ActiveSession,EntryLog,SetLog} from '@appfactory/training';
@@ -7,6 +7,7 @@ import {Button,Card,Icon,IconButton,Page,Plate,Txt,errorText,useDialog} from '..
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {plateOf,useTheme} from '../theme';
+import {restScreen,useReminders} from '../reminders';
 import {clock,entryLine,plural,relativeDay} from '../format';
 import {ExerciseFigure,MovingFigure} from '../Figure';
 
@@ -21,11 +22,18 @@ export function SessionScreen(){
 function Running({session}:{session:ActiveSession}){
   useKeepAwake();
   const {student,updateActive,updateStudent,saveFailed}=useStore();const {back,replace,leave}=useNav();const show=useDialog();
-  const [now,setNow]=useState(Date.now());const [rest,setRest]=useState<Rest|null>(null);const [busy,setBusy]=useState(false);
+  const [now,setNow]=useState(Date.now());const [rest,setRestState]=useState<Rest|null>(null);const {scheduleRest}=useReminders();const [busy,setBusy]=useState(false);
   const firstOpen=session.entries.findIndex(e=>!finished(e));
   const [open,setOpen]=useState<number>(firstOpen);
   useEffect(()=>{const id=setInterval(()=>setNow(Date.now()),500);return()=>clearInterval(id);},[]);
-  useEffect(()=>{if(rest&&now>=rest.endsAt){Vibration.vibrate([0,350,150,350]);setRest(null);}},[now,rest]);
+  useEffect(()=>{if(!rest||now<rest.endsAt)return;
+    setRestState(null);
+    // Fora do app, quem avisa é a notificação agendada: não cancelar nem vibrar depois da hora.
+    if(AppState.currentState!=='active')return;
+    scheduleRest(null);if(now-rest.endsAt<2000)Vibration.vibrate([0,350,150,350]);
+  },[now,rest,scheduleRest]);
+  const setRest=(next:Rest|null)=>{setRestState(next);scheduleRest(next);};
+  useEffect(()=>{restScreen.open=true;return()=>{restScreen.open=false;};},[]);
   const total=session.entries.reduce((n,e)=>n+e.sets.length,0),done=session.entries.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);
   const plan=student!.workouts.find(w=>w.id===session.workoutId);
   const setSets=(i:number,sets:SetLog[])=>{const entries=session.entries.map((e,n)=>n===i?{...e,sets}:e);updateActive({...session,entries});return entries;};
@@ -48,11 +56,11 @@ function Running({session}:{session:ActiveSession}){
   }
   async function finish(){
     if(busy)return;setBusy(true);
-    try{const result=finishSession(session);await updateStudent(s=>({...s,sessions:[...s.sessions.filter(x=>x.id!==result.id),result]}));updateActive(null);replace({name:'done',sessionId:result.id,fresh:true});}
+    try{const result=finishSession(session);await updateStudent(s=>({...s,sessions:[...s.sessions.filter(x=>x.id!==result.id),result]}));updateActive(null);scheduleRest(null);replace({name:'done',sessionId:result.id,fresh:true});}
     catch(e){show({title:'Não foi possível concluir',text:errorText(e)});setBusy(false);}
   }
   const askFinish=()=>done===total||done===0?void finish():show({title:'Concluir agora?',text:`Você fez ${done} de ${total} séries. Só as marcadas entram no histórico.`,confirm:'Concluir treino',cancel:'Continuar treinando',onConfirm:()=>void finish()});
-  const discard=()=>show({title:'Descartar este treino?',text:'As séries marcadas não serão salvas.',confirm:'Descartar treino',cancel:'Continuar treinando',danger:true,onConfirm:()=>{updateActive(null);leave();}});
+  const discard=()=>show({title:'Descartar este treino?',text:'As séries marcadas não serão salvas.',confirm:'Descartar treino',cancel:'Continuar treinando',danger:true,onConfirm:()=>{updateActive(null);scheduleRest(null);leave();}});
   return <Page title={session.workoutName} subtitle={`${clock((now-session.startedAt)/1000)} · ${done} de ${total} séries`} onBack={back} backIcon="chevron-down" right={<IconButton name="trash-outline" label="Descartar treino" onPress={discard}/>}
     footer={rest?<RestBar left={(rest.endsAt-now)/1000} onAdd={()=>setRest({...rest,endsAt:rest.endsAt+15000})} onSkip={()=>setRest(null)}/>:<Button title="Concluir treino" icon="checkmark" disabled={busy} onPress={askFinish}/>}>
     <Meter letter={session.letter} value={total?done/total:0}/>

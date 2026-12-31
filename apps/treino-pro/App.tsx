@@ -5,9 +5,11 @@ import * as SplashScreen from 'expo-splash-screen';
 import {useFonts} from 'expo-font';
 import {BarlowCondensed_600SemiBold} from '@expo-google-fonts/barlow-condensed/600SemiBold';
 import {BarlowCondensed_700Bold} from '@expo-google-fonts/barlow-condensed/700Bold';
+import {AppearanceProvider} from '@appfactory/appearance';
 import {DialogProvider,Page,Txt} from './src/ui';
 import {NavProvider,useNav} from './src/nav';
 import {StoreProvider,useStore} from './src/store';
+import {RemindersProvider} from './src/reminders';
 import {useTheme} from './src/theme';
 import {Welcome} from './src/screens/Welcome';
 import {Roster} from './src/screens/Roster';
@@ -19,6 +21,7 @@ import {SessionScreen} from './src/screens/SessionScreen';
 import {SessionDone} from './src/screens/SessionDone';
 import {MeasureForm} from './src/screens/MeasureForm';
 import {Settings} from './src/screens/Settings';
+import {Reminders} from './src/screens/Reminders';
 
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
 
@@ -33,6 +36,7 @@ function Main(){
   if(!loaded)return <View style={{flex:1,justifyContent:'center',backgroundColor:t.background}}><ActivityIndicator size="large" color={t.text}/></View>;
   if(!index.mode)return <Welcome/>;
   if(route?.name==='settings')return <Settings/>;
+  if(route?.name==='reminders')return <Reminders/>;
   if(route?.name==='profile'&&(route.create||student))return <Profile create={!!route.create}/>;
   if(student){
     if(route?.name==='workout')return <WorkoutEditor index={route.index}/>;
@@ -46,5 +50,5 @@ function Main(){
 export default function App(){
   const [ready,error]=useFonts({BarlowCondensed_600SemiBold,BarlowCondensed_700Bold});
   if(!ready&&!error)return null;
-  return <SafeAreaProvider><StoreProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StoreProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AppearanceProvider><StoreProvider><RemindersProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></RemindersProvider></StoreProvider></AppearanceProvider></SafeAreaProvider>;
 }

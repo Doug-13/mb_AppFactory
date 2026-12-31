@@ -9,7 +9,7 @@
     "android": {
       "package": "com.douglasmello.appfactory.treinopro",
       "versionCode": 1,
-      "permissions": ["android.permission.VIBRATE"],
+      "permissions": ["android.permission.VIBRATE", "android.permission.SCHEDULE_EXACT_ALARM"],
       "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW"],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -30,6 +30,13 @@
           "image": "./assets/adaptive-icon.png",
           "imageWidth": 220,
           "backgroundColor": "#15181D"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1F5FD0"
         }
       ]
     ]

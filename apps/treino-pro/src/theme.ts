@@ -1,9 +1,9 @@
-import {useColorScheme} from 'react-native';
+import {useAppearance} from '@appfactory/appearance';
 
 const light={dark:false,background:'#F1F2F4',surface:'#FFFFFF',sunken:'#E6E8EC',text:'#15181D',muted:'#59616D',border:'#D9DDE3',action:'#15181D',onAction:'#FFFFFF',danger:'#B3261E',good:'#14713A',line:'#1F5FD0'};
 const dark={dark:true,background:'#111418',surface:'#1D2126',sunken:'#2A2F36',text:'#F3F4F6',muted:'#A9B1BD',border:'#363C45',action:'#F3F4F6',onAction:'#15181D',danger:'#FF8A80',good:'#6FD394',line:'#6C9FFF'};
 export type Theme=typeof light;
-export const useTheme=():Theme=>useColorScheme()==='dark'?dark:light;
+export const useTheme=():Theme=>useAppearance().scheme==='dark'?dark:light;
 
 /** Cada letra de treino tem a cor de uma anilha olímpica. */
 const PLATES=[

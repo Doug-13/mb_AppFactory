@@ -23,6 +23,17 @@ O professor envia uma mensagem com um código (`TREINOPRO1...`) pelo WhatsApp ou
 ## Desenhos dos exercícios
 Os exercícios da lista têm desenho próprio, com o músculo principal em vermelho. São vetores originais, gerados pelo código em `packages/training/figures.js`, sem imagens de terceiros. Cada exercício guarda só a posição inicial e a final, e por isso o mesmo desenho aparece parado nas listas e em movimento durante o treino. Exercício criado pela pessoa mostra o corpo com o grupo muscular em destaque. Um professor deve revisar as posturas antes da publicação.
 
+## Lembretes
+Agendados no próprio aparelho, sem servidor.
+- **Dias de treino:** nos dias e no horário escolhidos, com o próximo treino no texto. Não toca se a pessoa já treinou no dia. A agenda cobre quatro semanas e é refeita sempre que o app abre, então os avisos param se o app ficar um mês sem uso.
+- **Medidas:** a cada 15, 30 ou 60 dias, contados da última medição.
+- **Fim do descanso:** com a tela do treino aberta, o app vibra. Fora dela, chega uma notificação. A partir do Android 14, o aviso pode atrasar se a pessoa não permitir alarmes exatos; a tela Lembretes tem um botão para isso.
+
+No modo professor, só o aviso de descanso funciona. Avisos enviados de fora, como "seu professor atualizou o treino", dependem de login, sincronização e Firebase.
+
+## Tema
+Ajustes tem Do aparelho, Claro e Escuro. A escolha fica salva no aparelho.
+
 ## Dados
 Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<id>`) e um para o treino em andamento (`treino-pro:v1:active:<id>`). Todo aluno, treino, sessão e medida tem identificador próprio, e a troca por código junta registros sem duplicar. É a base para uma futura sincronização.
 
@@ -30,7 +41,7 @@ Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<
 Não faz parte desta versão. Exige servidor, contas com papéis (academia, professor, aluno), sincronização, consentimento e regras de LGPD para dados de saúde. Só depois entram matrículas, mensalidades, presença e agenda.
 
 ## Falta antes de publicar
-Teste em aparelho Android real, cópia de segurança, aviso de descanso com a tela apagada, anúncios, política de privacidade e identificador definitivo.
+Teste em aparelho Android real, cópia de segurança, anúncios, política de privacidade e identificador definitivo.
 
 ## Roteiro de aceitação
 1. Professor: cadastrar aluno, registrar medidas, usar o modelo A e B, editar um exercício e enviar.
@@ -40,3 +51,6 @@ Teste em aparelho Android real, cópia de segurança, aviso de descanso com a te
 5. Enviar a evolução e receber no cadastro do aluno. Receber de novo não pode duplicar.
 6. Botão voltar do Android com um treino editado e não salvo deve pedir confirmação.
 7. Teclado, modo escuro, fonte grande, tablet deitado e uso sem internet.
+8. Lembretes: permitir notificações, escolher o dia de hoje em um horário próximo e fechar o app. O aviso deve chegar.
+9. Marcar uma série e apagar a tela. O aviso do fim do descanso deve chegar.
+10. Trocar o tema para Escuro, Claro e Do aparelho, fechando e abrindo o app em cada um.

@@ -11,15 +11,15 @@ Uma conta serve para todos os apps. É opcional: cada app continua funcionando s
 
 **Ainda não faz cópia nem sincronização de dados.** Treinos e orçamentos continuam só no aparelho. A mesma conta vale em todos os apps, mas a pessoa entra uma vez em cada um.
 
-Enquanto `url` e `key` estiverem vazios em `packages/account/config.ts`, o login fica escondido.
+Enquanto `google` e `email` estiverem desligados em `packages/account/config.ts`, o login fica escondido.
 
 ## Ativar (uma vez só)
-1. Criar um projeto em supabase.com. A região São Paulo deixa os dados no Brasil.
-2. Em SQL Editor, executar `supabase/migrations/20261231140000_conta.sql`. Ele cria a função de excluir a própria conta.
-3. Em Authentication, URL Configuration, incluir em Redirect URLs: `appfactory-treino-pro://conta`.
-4. **Google:** no Google Cloud, criar a tela de consentimento e um cliente OAuth do tipo *Aplicativo da Web*, com o endereço de retorno que o Supabase mostra no provedor Google. Colar o ID e o segredo no Supabase, nunca no repositório. O mesmo cliente serve para todos os apps.
-5. **E-mail:** configurar um SMTP próprio. Sem ele o Supabase só envia para a equipe do projeto, 2 mensagens por hora. Nos modelos *Magic link or OTP* e *Confirm sign up*, trocar o link por `{{ .Token }}`.
-6. Preencher `url` e `key` (a chave *publishable*) em `packages/account/config.ts` e ligar `google` e `email` conforme o que foi configurado.
+Já feito: projeto **MB AppFactory** no Supabase, plano grátis, região São Paulo, com a função de excluir a própria conta (`supabase/migrations`), e o endereço e a chave pública em `packages/account/config.ts`.
+
+Falta:
+1. **Endereço de volta:** em [URL Configuration](https://supabase.com/dashboard/project/iaudtvseedhlgkzsqdto/auth/url-configuration), incluir em Redirect URLs: `appfactory-treino-pro://conta`.
+2. **Google:** no [Google Cloud](https://console.cloud.google.com/auth/clients), criar a tela de consentimento e um cliente OAuth do tipo *Aplicativo da Web*, com o URI de redirecionamento `https://iaudtvseedhlgkzsqdto.supabase.co/auth/v1/callback`. Colar o ID e o segredo no provedor Google, em [Providers](https://supabase.com/dashboard/project/iaudtvseedhlgkzsqdto/auth/providers), nunca no repositório. O mesmo cliente serve para todos os apps. Depois, ligar `google` em `config.ts`.
+3. **E-mail (opcional):** configurar um SMTP próprio. Sem ele o Supabase só envia para a equipe do projeto, 2 mensagens por hora. Nos modelos *Magic link or OTP* e *Confirm sign up*, trocar o link por `{{ .Token }}`. Depois, ligar `email` em `config.ts`.
 
 Dá para começar só com o Google e deixar o e-mail para depois.
 
@@ -41,6 +41,7 @@ Dá para começar só com o Google e deixar o e-mail para depois.
 `AccountPanel` usa os componentes de `packages/ui`. Um app com visual próprio passa os seus em `kit`, como o Treino Pro. `useAccount()` dá acesso ao usuário e ao cliente do Supabase.
 
 ## Decisões
+- **Aviso esperado no Supabase:** o verificador de segurança aponta que quem está conectado pode executar `delete_my_account`. É intencional: a função não recebe parâmetros e só apaga a conta de quem chama.
 - **Google pelo navegador**, e não pela biblioteca nativa: um único cliente OAuth atende todos os apps, sem cadastrar a assinatura de cada um.
 - **Sessão no cofre do aparelho** (expo-secure-store), dividida em partes por causa do limite de 2048 bytes por item.
 - **Papéis de academia, professor e aluno não ficam na conta.** A mesma pessoa pode ser professora em uma academia e aluna em outra, então o papel pertencerá ao vínculo com a academia, em tabela própria com RLS.

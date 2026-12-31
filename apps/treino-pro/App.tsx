@@ -31,6 +31,7 @@ import {StepsPage} from './src/screens/Steps';
 import {Gyms} from './src/screens/Gyms';
 import {GymPanel} from './src/screens/GymPanel';
 import {GymStudent} from './src/screens/GymStudent';
+import {PostScreen} from './src/screens/PostScreen';
 import {StepsProvider} from './src/steps';
 
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
@@ -62,9 +63,10 @@ function Main(){
     if(route?.name==='session')return <SessionScreen/>;
     if(route?.name==='done')return <SessionDone sessionId={route.sessionId} fresh={!!route.fresh}/>;
     if(route?.name==='measure')return <MeasureForm/>;
-    if(route?.name==='activity')return <ActivityForm id={route.id}/>;
+    if(route?.name==='activity')return <ActivityForm key={String(route.saved)} id={route.id} saved={route.saved}/>;
     if(route?.name==='year')return <YearReport/>;
     if(route?.name==='steps')return <StepsPage/>;
+    if(route?.name==='post')return <PostScreen source={route.source}/>;
     if(route?.name==='student'||index.mode==='solo')return <StudentArea tab={tab} setTab={setTab}/>;
   }
   return <Roster/>;

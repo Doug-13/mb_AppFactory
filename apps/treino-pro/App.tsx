@@ -5,6 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import {useFonts} from 'expo-font';
 import {BarlowCondensed_600SemiBold} from '@expo-google-fonts/barlow-condensed/600SemiBold';
 import {BarlowCondensed_700Bold} from '@expo-google-fonts/barlow-condensed/700Bold';
+import {AccountProvider} from '@appfactory/account';
 import {DialogProvider,Page,Txt} from './src/ui';
 import {NavProvider,useNav} from './src/nav';
 import {StoreProvider,useStore} from './src/store';
@@ -46,5 +47,5 @@ function Main(){
 export default function App(){
   const [ready,error]=useFonts({BarlowCondensed_600SemiBold,BarlowCondensed_700Bold});
   if(!ready&&!error)return null;
-  return <SafeAreaProvider><StoreProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StoreProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AccountProvider scheme="appfactory-treino-pro"><StoreProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StoreProvider></AccountProvider></SafeAreaProvider>;
 }

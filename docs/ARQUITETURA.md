@@ -6,6 +6,7 @@
 - packages/ui oferece componentes React Native tipados, tema baseado em preferência do sistema e SafeArea.
 - packages/database oferece readJson/writeJson usando expo-sqlite/kv-store. Os dados de cada app permanecem no sandbox do próprio aplicativo. O MVP salva um único documento JSON para evitar atualização parcial entre orçamento e número sequencial.
 - packages/documents gera PDF nativo via expo-print e abre a folha nativa de compartilhamento via expo-sharing.
+- packages/account oferece a conta única e opcional dos apps. Veja CONTA.md.
 - scripts/catalog.json define os produtos. scripts/scaffold.cjs cria arquivos faltantes sem sobrescrever os existentes.
 - package-lock.json é gerado e mantido na raiz.
 

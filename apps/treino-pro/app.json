@@ -2,6 +2,7 @@
   "expo": {
     "name": "Treino Pro",
     "slug": "treino-pro",
+    "scheme": "appfactory-treino-pro",
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -23,6 +24,8 @@
     },
     "plugins": [
       "expo-sqlite",
+      "expo-secure-store",
+      "expo-web-browser",
       "expo-font",
       [
         "expo-splash-screen",

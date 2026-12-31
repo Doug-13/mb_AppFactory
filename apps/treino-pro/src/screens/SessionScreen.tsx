@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {AppState,Pressable,TextInput,Vibration,View} from 'react-native';
 import {useKeepAwake} from 'expo-keep-awake';
-import {finishSession,lastEntry,parseNumber} from '@appfactory/training';
+import {MAX_MINUTES,finishSession,lastEntry,parseNumber} from '@appfactory/training';
 import type {ActiveSession,EntryLog,SetLog} from '@appfactory/training';
 import {Button,Card,Icon,IconButton,Page,Plate,Txt,errorText,useDialog} from '../ui';
 import {useNav} from '../nav';
@@ -12,7 +12,7 @@ import {clock,entryLine,plural,relativeDay} from '../format';
 import {ExerciseFigure,MovingFigure} from '../Figure';
 
 type Rest={endsAt:number;name:string};
-const valid=(s:SetLog)=>{try{parseNumber(s.load,1500);return (parseNumber(s.reps)??0)>0;}catch{return false;}};
+const valid=(s:SetLog,minutes?:boolean)=>{try{parseNumber(s.load,1500);return (parseNumber(s.reps,minutes?MAX_MINUTES:undefined)??0)>0;}catch{return false;}};
 const finished=(e:EntryLog)=>e.sets.every(s=>s.done);
 
 export function SessionScreen(){
@@ -40,14 +40,14 @@ function Running({session}:{session:ActiveSession}){
   function edit(i:number,k:number,patch:Partial<SetLog>){
     const sets=session.entries[i]!.sets,before=sets[k]!;
     setSets(i,sets.map((s,n)=>{
-      if(n===k){const next={...s,...patch};return {...next,done:next.done&&valid(next)};}
+      if(n===k){const next={...s,...patch};return {...next,done:next.done&&valid(next,session.entries[i]!.minutes)};}
       // A nova carga vale também para as próximas séries que tinham a mesma carga.
       return patch.load!==undefined&&n>k&&!s.done&&s.load===before.load?{...s,load:patch.load}:s;
     }));
   }
   function check(i:number,k:number){
     const e=session.entries[i]!,s=e.sets[k]!;
-    if(!s.done&&!valid(s)){show({title:e.timed?'Confira o tempo e a carga':'Confira as repetições e a carga',text:'Use apenas números. A carga pode ficar vazia quando o exercício não usa peso.'});return;}
+    if(!s.done&&!valid(s,e.minutes)){show({title:e.timed?'Confira o tempo e a carga':'Confira as repetições e a carga',text:'Use apenas números. A carga pode ficar vazia quando o exercício não usa peso.'});return;}
     const entries=setSets(i,e.sets.map((x,n)=>n===k?{...x,done:!x.done}:x));
     if(s.done){setRest(null);return;}
     const more=entries.some(x=>!finished(x)),seconds=plan?.exercises.find(x=>x.id===e.exerciseId)?.rest??60;
@@ -79,7 +79,7 @@ function RestBar({left,onAdd,onSkip}:{left:number;onAdd:()=>void;onSkip:()=>void
 function Exercise({entry:e,letter,open,note,target,onToggle,onEdit,onCheck,onAdd,onDrop}:{entry:EntryLog;letter:string;open:boolean;note:string;target:string;onToggle:()=>void;onEdit:(k:number,p:Partial<SetLog>)=>void;onCheck:(k:number)=>void;onAdd?:()=>void;onDrop?:()=>void}){
   const t=useTheme();const {student}=useStore();const plate=plateOf(letter);
   const last=lastEntry(student!.sessions,e.name),done=e.sets.filter(s=>s.done).length,all=done===e.sets.length;
-  const input=(k:number,field:'load'|'reps',label:string)=>{const s=e.sets[k]!;return <TextInput accessibilityLabel={`${label}, série ${k+1}`} value={s[field]} onChangeText={v=>onEdit(k,{[field]:v.replace(/[^\d.,]/g,'')})} keyboardType={field==='load'?'decimal-pad':'number-pad'} maxLength={7} selectTextOnFocus placeholder={field==='load'?'–':'0'} placeholderTextColor={t.muted} style={{flex:1,minWidth:0,minHeight:48,borderRadius:12,backgroundColor:t.sunken,color:t.text,textAlign:'center',fontFamily:'BarlowCondensed_600SemiBold',fontSize:22,paddingVertical:4}}/>;};
+  const input=(k:number,field:'load'|'reps',label:string)=>{const s=e.sets[k]!;return <TextInput accessibilityLabel={`${label}, série ${k+1}`} value={s[field]} onChangeText={v=>onEdit(k,{[field]:v.replace(/[^\d.,]/g,'')})} keyboardType={field==='load'||e.minutes?'decimal-pad':'number-pad'} maxLength={7} selectTextOnFocus placeholder={field==='load'?'–':'0'} placeholderTextColor={t.muted} style={{flex:1,minWidth:0,minHeight:48,borderRadius:12,backgroundColor:t.sunken,color:t.text,textAlign:'center',fontFamily:'BarlowCondensed_600SemiBold',fontSize:22,paddingVertical:4}}/>;};
   return <Card style={{gap:10,paddingVertical:8}}>
     <Pressable accessibilityRole="button" accessibilityState={{expanded:open}} accessibilityLabel={`${e.name}, ${done} de ${e.sets.length} séries`} onPress={onToggle} style={{minHeight:52,flexDirection:'row',alignItems:'center',gap:12}}>
       {!open&&<ExerciseFigure name={e.name} group={e.group}/>}
@@ -89,9 +89,9 @@ function Exercise({entry:e,letter,open,note,target,onToggle,onEdit,onCheck,onAdd
     {open&&<>
       <View style={{flexDirection:'row',gap:14,alignItems:'center'}}><MovingFigure name={e.name} group={e.group}/><Txt v="small" muted style={{flex:1}}>{last?`Última vez, ${relativeDay(last.at)}: ${entryLine(last.entry)}`:'Primeira vez neste exercício. Anote a carga que usar.'}{target&&!e.timed?`\nMeta: ${target} repetições`:''}</Txt></View>
       {note!==''&&<View style={{flexDirection:'row',gap:8,backgroundColor:t.sunken,borderRadius:12,padding:12}}><Icon name="chatbubble-ellipses-outline" size={18}/><Txt v="small" style={{flex:1}}>{note}</Txt></View>}
-      <View style={{flexDirection:'row',gap:10}}><Txt v="small" muted style={{width:24}}>Nº</Txt><Txt v="small" muted style={{flex:1,textAlign:'center'}}>kg</Txt><Txt v="small" muted style={{flex:1,textAlign:'center'}}>{e.timed?'segundos':'repetições'}</Txt><View style={{width:52}}/></View>
+      <View style={{flexDirection:'row',gap:10}}><Txt v="small" muted style={{width:24}}>Nº</Txt><Txt v="small" muted style={{flex:1,textAlign:'center'}}>kg</Txt><Txt v="small" muted style={{flex:1,textAlign:'center'}}>{e.minutes?'minutos':e.timed?'segundos':'repetições'}</Txt><View style={{width:52}}/></View>
       {e.sets.map((s,k)=><View key={k} style={{flexDirection:'row',alignItems:'center',gap:10}}>
-        <Txt v="number" style={{width:24}}>{k+1}</Txt>{input(k,'load','Carga em quilos')}{input(k,'reps',e.timed?'Segundos':'Repetições')}
+        <Txt v="number" style={{width:24}}>{k+1}</Txt>{input(k,'load','Carga em quilos')}{input(k,'reps',e.minutes?'Minutos':e.timed?'Segundos':'Repetições')}
         <Pressable accessibilityRole="checkbox" aria-checked={s.done} accessibilityLabel={`Série ${k+1} feita`} onPress={()=>onCheck(k)} style={({pressed})=>({width:52,height:48,borderRadius:12,alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:s.done?plate.fill:t.muted,backgroundColor:s.done?plate.fill:'transparent',opacity:pressed?.6:1})}><Icon name="checkmark" size={26} color={s.done?plate.ink:t.muted}/></Pressable>
       </View>)}
       <View style={{flexDirection:'row',justifyContent:'flex-end'}}>{onDrop&&<TextAction title="Tirar série" onPress={onDrop}/>}{onAdd&&<TextAction title="Mais uma série" onPress={onAdd}/>}</View>

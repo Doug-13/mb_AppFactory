@@ -25,6 +25,7 @@ O logo é um T formado por uma barra com anilhas. O original está em `apps/trei
 - As letras vêm da posição na lista, até o G. O histórico guarda a letra do dia.
 - Cada série começa com a carga usada na última vez. Mudar a carga de uma série atualiza as seguintes que tinham o mesmo valor.
 - Só as séries marcadas entram no histórico. O treino em andamento é gravado a cada toque e continua se o app for fechado.
+- Cardio (esteira, bicicleta, elíptico e outros) é medido em minutos. Prancha e demais exercícios por tempo, em segundos. O histórico guarda sempre segundos.
 - O histórico de cargas é ligado ao nome do exercício, por isso sobrevive à troca do treino.
 
 ## Professor e aluno em aparelhos diferentes

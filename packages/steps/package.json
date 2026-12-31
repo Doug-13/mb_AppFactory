@@ -2,6 +2,6 @@
   "name": "@appfactory/steps",
   "version": "0.1.0",
   "private": true,
-  "main": "platform.ts",
-  "types": "platform.ts"
+  "main": "index.ts",
+  "types": "index.ts"
 }

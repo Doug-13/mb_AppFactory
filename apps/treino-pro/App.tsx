@@ -22,6 +22,7 @@ import {SessionDone} from './src/screens/SessionDone';
 import {MeasureForm} from './src/screens/MeasureForm';
 import {Settings} from './src/screens/Settings';
 import {Reminders} from './src/screens/Reminders';
+import {TipsPage} from './src/screens/Tips';
 
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
 
@@ -37,6 +38,7 @@ function Main(){
   if(!index.mode)return <Welcome/>;
   if(route?.name==='settings')return <Settings/>;
   if(route?.name==='reminders')return <Reminders/>;
+  if(route?.name==='tips')return <TipsPage/>;
   if(route?.name==='profile'&&(route.create||student))return <Profile create={!!route.create}/>;
   if(student){
     if(route?.name==='workout')return <WorkoutEditor index={route.index}/>;

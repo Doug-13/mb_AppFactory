@@ -12,7 +12,7 @@ export function Roster(){
   const plain=(s:string)=>s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const list=index.roster.filter(r=>plain(r.name).includes(plain(query.trim()))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
   const open=(id:string)=>openStudent(id).then(()=>push({name:'student'})).catch(e=>show({title:'Não foi possível abrir',text:errorText(e)}));
-  return <Page title="Alunos" subtitle={index.ownerName} right={<IconButton name="settings-outline" label="Ajustes" onPress={()=>push({name:'settings'})}/>} footer={<Button title="Cadastrar aluno" icon="person-add" onPress={()=>push({name:'profile',create:true})}/>}>
+  return <Page title="Alunos" subtitle={index.ownerName} right={<><IconButton name="bulb-outline" label="Dicas" onPress={()=>push({name:'tips'})}/><IconButton name="settings-outline" label="Ajustes" onPress={()=>push({name:'settings'})}/></>} footer={<Button title="Cadastrar aluno" icon="person-add" onPress={()=>push({name:'profile',create:true})}/>}>
     {index.roster.length===0?<Empty icon="people-outline" title="Cadastre seu primeiro aluno" text="Depois você registra as medidas, monta os treinos A e B e envia tudo para o celular dele."/>:<>
       <Field label="Buscar aluno" value={query} onChangeText={setQuery} placeholder="Nome" autoCorrect={false}/>
       <Txt v="small" muted>{plural(list.length,'aluno','alunos')}</Txt>

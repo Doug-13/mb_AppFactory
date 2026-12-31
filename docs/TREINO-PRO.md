@@ -34,6 +34,9 @@ O professor envia uma mensagem com um código (`TREINOPRO1...`) pelo WhatsApp ou
 ## Desenhos dos exercícios
 Os exercícios da lista têm desenho próprio, com o músculo principal em vermelho. São vetores originais, gerados pelo código em `packages/training/figures.js`, sem imagens de terceiros. Cada exercício guarda só a posição inicial e a final, e por isso o mesmo desenho aparece parado nas listas e em movimento durante o treino. Exercício criado pela pessoa mostra o corpo com o grupo muscular em destaque. Um professor deve revisar as posturas antes da publicação.
 
+## Dicas
+Conteúdo só informativo, em `packages/training/tips.js`: dicas de treino, alimentação e descanso, e números sobre atividade física e saúde. Cada item cita e abre a fonte; os textos ficam no app e funcionam sem internet. O aluno tem uma aba e a dica do dia em Hoje; o professor abre pela lista de alunos. Um profissional deve revisar os textos antes da publicação, e os números precisam de atualização quando saírem novas edições das fontes.
+
 ## Lembretes
 Agendados no próprio aparelho, sem servidor.
 - **Dias de treino:** nos dias e no horário escolhidos, com o próximo treino no texto. Não toca se a pessoa já treinou no dia. A agenda cobre quatro semanas e é refeita sempre que o app abre, então os avisos param se o app ficar um mês sem uso.

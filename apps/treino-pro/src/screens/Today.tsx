@@ -8,9 +8,10 @@ import {plateOf,useTheme} from '../theme';
 import {WEEKDAYS,planLine,plural,relativeDay} from '../format';
 import {useReminders} from '../reminders';
 import {StartPlan} from './StartPlan';
+import {TipOfDay} from './Tips';
 import {BodyFigure,ExerciseFigure} from '../Figure';
 
-export function Today({goPlan}:{goPlan:()=>void}){
+export function Today({goPlan,goTips}:{goPlan:()=>void;goTips:()=>void}){
   const {index,student,active,updateActive}=useStore();const {settings:reminders,change}=useReminders();const {push}=useNav();const show=useDialog();const t=useTheme();
   const [chosen,setChosen]=useState<number|null>(null);
   if(!student)return null;
@@ -49,6 +50,7 @@ export function Today({goPlan}:{goPlan:()=>void}){
       {last&&<Txt v="small" muted>Último: treino {last.letter}, {relativeDay(last.finishedAt)}</Txt>}
     </Card>
     {!active&&index.mode==='solo'&&reminders&&!reminders.asked&&student.sessions.length>0&&<Card><Txt v="heading">Quer um lembrete nos dias de treino?</Txt><Button title="Escolher os dias" icon="notifications-outline" onPress={()=>push({name:'reminders'})}/><Button title="Agora não" kind="secondary" onPress={()=>void change({}).catch(()=>{})}/></Card>}
+    {!active&&index.mode==='solo'&&<TipOfDay onMore={goTips}/>}
     {!active&&others.length>0&&<View style={{gap:10}}><Txt v="heading">Fazer outro treino</Txt>
       {others.map(({w,i})=><Card key={w.id} label={'Escolher treino '+letterOf(i)} onPress={()=>setChosen(i)} style={{flexDirection:'row',alignItems:'center',padding:14,gap:14}}><Plate letter={letterOf(i)}/><View style={{flex:1}}><Txt v="strong" lines={1}>{w.name}</Txt><Txt v="small" muted>{plural(w.exercises.length,'exercício','exercícios')}</Txt></View><BodyFigure size={64} groups={[...new Set(w.exercises.map(e=>e.group))].join('|')}/></Card>)}
     </View>}

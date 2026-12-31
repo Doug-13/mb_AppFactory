@@ -34,6 +34,14 @@ O professor envia uma mensagem com um código (`TREINOPRO1...`) pelo WhatsApp ou
 ## Desenhos dos exercícios
 Os exercícios da lista têm desenho próprio, com o músculo principal em vermelho. São vetores originais, gerados pelo código em `packages/training/figures.js`, sem imagens de terceiros. Cada exercício guarda só a posição inicial e a final, e por isso o mesmo desenho aparece parado nas listas e em movimento durante o treino. Exercício criado pela pessoa mostra o corpo com o grupo muscular em destaque. Um professor deve revisar as posturas antes da publicação.
 
+## Atividades, calorias e relatório do ano
+- **Atividades fora da ficha:** 21 tipos, com dia, tempo, ritmo ou tipo de jogo e, quando faz sentido, distância. Entram no histórico e na semana, mas não mudam a sequência A, B dos treinos.
+- **Aparelhos de cardio:** tempo em minutos e distância opcional. O campo de carga não aparece neles.
+- **Calorias:** MET x peso x horas, com os valores do [2024 Adult Compendium of Physical Activities](https://pacompendium.com). Em corrida, caminhada, bicicleta e esteira com distância, a velocidade define o MET. Sem peso registrado, não há estimativa. Na musculação, cada série conta no máximo 4 minutos. Aparece sempre como estimativa.
+- **Relatório do ano:** dias ativos, tempo, distância, calorias, peso levantado, dias por mês e total por atividade. É calculado na hora a partir do histórico e pode ser compartilhado em texto.
+- **Código:** regras em `packages/training/activities.js`.
+- **Passos (próxima etapa):** pelo Health Connect, do Android. O Google Fit não aceita apps novos. No Android 14 ou mais recente, o próprio aparelho conta os passos. A Play Store exige declaração de uso dos dados e política de privacidade, e proíbe usar dados de saúde para anúncios.
+
 ## Dicas
 Conteúdo só informativo, em `packages/training/tips.js`: dicas de treino, alimentação e descanso, e números sobre atividade física e saúde. Cada item cita e abre a fonte; os textos ficam no app e funcionam sem internet. O aluno tem uma aba e a dica do dia em Hoje; o professor abre pela lista de alunos. Um profissional deve revisar os textos antes da publicação, e os números precisam de atualização quando saírem novas edições das fontes.
 

@@ -18,5 +18,10 @@ export function planLine(e:PlanExercise){
   const amount=e.timed?(/^\d+$/.test(e.reps)?seconds(Number(e.reps)):e.reps+' s'):e.reps;
   return `${e.sets} × ${amount}`+(e.load?` · ${formatNumber(e.load)} kg`:'');
 }
-export function entryLine(e:DoneEntry){return e.sets.map(s=>(s.load?formatNumber(s.load)+' kg × ':'')+(e.timed?seconds(s.reps):formatNumber(s.reps)+(s.load?'':' rep'))).join(', ');}
+export function entryLine(e:DoneEntry){return e.sets.map(s=>(s.load?formatNumber(s.load)+' kg × ':'')+(e.timed?seconds(s.reps):formatNumber(s.reps)+(s.load?'':' rep'))+(s.km?' · '+formatNumber(s.km)+' km':'')).join(', ');}
 export const timeLabel=(minutes:number)=>`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
+export const duration=(n:number)=>{const m=Math.round(n/60),h=Math.floor(m/60);return h?`${formatNumber(h)} h${m%60?' '+m%60+' min':''}`:`${m} min`;};
+/** Arredonda para a dezena: a conta é uma estimativa. */
+export const kcalText=(n:number)=>formatNumber(n<10?Math.round(n):Math.round(n/10)*10)+' kcal';
+/** Uma casa decimal basta para somas de distância. */
+export const kmText=(n:number)=>formatNumber(Math.round(n*10)/10)+' km';

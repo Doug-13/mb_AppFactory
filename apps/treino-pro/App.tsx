@@ -25,6 +25,8 @@ import {MeasureForm} from './src/screens/MeasureForm';
 import {Settings} from './src/screens/Settings';
 import {Reminders} from './src/screens/Reminders';
 import {TipsPage} from './src/screens/Tips';
+import {ActivityForm} from './src/screens/ActivityForm';
+import {YearReport} from './src/screens/YearReport';
 
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
 
@@ -52,6 +54,8 @@ function Main(){
     if(route?.name==='session')return <SessionScreen/>;
     if(route?.name==='done')return <SessionDone sessionId={route.sessionId} fresh={!!route.fresh}/>;
     if(route?.name==='measure')return <MeasureForm/>;
+    if(route?.name==='activity')return <ActivityForm id={route.id}/>;
+    if(route?.name==='year')return <YearReport/>;
     if(route?.name==='student'||index.mode==='solo')return <StudentArea tab={tab} setTab={setTab}/>;
   }
   return <Roster/>;

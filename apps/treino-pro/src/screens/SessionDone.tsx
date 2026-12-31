@@ -1,19 +1,20 @@
 import React from 'react';
 import {View} from 'react-native';
 import {countSets,formatNumber,newRecords,volume} from '@appfactory/training';
+import {sessionKcal,sessionKm,sessionParts,weightAt} from '@appfactory/training/activities';
 import {Button,Card,IconButton,Page,Plate,Txt,errorText,useDialog} from '../ui';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {useTheme} from '../theme';
-import {entryLine,fullDate,relativeDay} from '../format';
+import {entryLine,fullDate,kcalText,kmText,relativeDay} from '../format';
 
 export function SessionDone({sessionId,fresh}:{sessionId:string;fresh:boolean}){
   const {student,updateStudent}=useStore();const {back,leave}=useNav();const show=useDialog();const t=useTheme();
   const s=student?.sessions.find(x=>x.id===sessionId);
   if(!s||!student)return null;
   const records=newRecords(s,student.sessions.filter(x=>x.finishedAt<s.finishedAt));
-  const kg=volume(s);
-  const facts=[{label:'Duração',value:Math.max(1,Math.round((s.finishedAt-s.startedAt)/60000))+' min'},{label:'Séries',value:String(countSets(s))},...(kg?[{label:'Peso levantado',value:formatNumber(Math.round(kg))+' kg'}]:[])];
+  const kg=volume(s),km=sessionKm(s),kcal=sessionKcal(s,weightAt(student.measures,s.finishedAt));
+  const facts=[{label:'Duração',value:Math.max(1,Math.round(Math.max(s.finishedAt-s.startedAt,sessionParts(s).cardio*1000)/60000))+' min'},{label:'Séries',value:String(countSets(s))},...(kg?[{label:'Peso levantado',value:formatNumber(Math.round(kg))+' kg'}]:[]),...(km?[{label:'Distância',value:kmText(km)}]:[]),...(kcal?[{label:'Calorias (estimativa)',value:kcalText(kcal)}]:[])];
   const remove=()=>show({title:'Excluir este treino do histórico?',text:'As cargas dele saem dos gráficos.',confirm:'Excluir treino',danger:true,onConfirm:()=>{updateStudent(x=>({...x,sessions:x.sessions.filter(y=>y.id!==s.id)})).then(leave).catch(e=>show({title:'Não foi possível excluir',text:errorText(e)}));}});
   return <Page title={fresh?undefined:'Treino '+s.letter} subtitle={fresh?undefined:fullDate(s.finishedAt)} onBack={back} backIcon={fresh?'close':'arrow-back'} right={fresh?undefined:<IconButton name="trash-outline" label="Excluir treino" onPress={remove}/>} footer={fresh?<Button title="Voltar ao início" onPress={back}/>:undefined}>
     <View style={{flexDirection:'row',alignItems:'center',gap:16}}><Plate letter={s.letter} size={72}/><View style={{flex:1}}><Txt v="title">{fresh?'Treino concluído':s.workoutName}</Txt><Txt muted>{fresh?s.workoutName:relativeDay(s.finishedAt)}</Txt></View></View>

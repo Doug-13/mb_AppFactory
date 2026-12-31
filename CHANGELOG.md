@@ -9,6 +9,7 @@
 - Treino Pro: novo logo e apresentação inicial para aluno e professor.
 - Treino Pro: esteira e demais exercícios de cardio medidos em minutos.
 - Treino Pro: área de dicas de treino, alimentação e descanso e números sobre saúde, com fonte em cada item, e dica do dia.
+- Treino Pro: atividades fora da academia (corrida, futebol, vôlei e outras), distância nos aparelhos de cardio, calorias estimadas e relatório do ano.
 - Novos pacotes packages/reminders e packages/appearance, para usar em qualquer app.
 - Novo pacote packages/training com as regras do Treino Pro e testes.
 - packages/database: função removeKey.

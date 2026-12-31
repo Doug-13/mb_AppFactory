@@ -30,7 +30,7 @@ export function ReceiveSheet({onClose,onPlan}:{onClose:()=>void;onPlan?:(plan:Pl
         if(!coach)throw new Error('Este código traz a evolução de um aluno. Peça ao seu professor o código do treino.');
         const {added}=applyProgress(student,data);
         if(!added){onClose();show({title:'Tudo em dia',text:'Os treinos e medidas deste código já estavam aqui.'});return;}
-        void save(updateStudent(s=>applyProgress(s,data).student),'Evolução recebida',plural(added,'registro novo','registros novos')+' de treino e medidas.');
+        void save(updateStudent(s=>applyProgress(s,data).student),'Evolução recebida',plural(added,'registro novo','registros novos')+' no histórico.');
       }else{
         if(coach)throw new Error('Este código traz um treino, para o app do aluno. Aqui você recebe a evolução que o aluno envia.');
         void save(updateStudent(s=>applyPlan(s,data)),'Treino recebido',plural(data.workouts.length,'treino pronto','treinos prontos')+' para usar. Seu histórico continua o mesmo.');

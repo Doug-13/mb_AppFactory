@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {Share} from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import {applyPlan,applyProgress,decodeCode} from '@appfactory/training';
+import type {PlanPayload} from '@appfactory/training';
 import {Button,Field,Sheet,Txt,errorText,useDialog} from '../ui';
 import {useStore} from '../store';
 import {plural} from '../format';
@@ -15,15 +16,16 @@ export function SendSheet({title,intro,message,onClose}:{title:string;intro:stri
   </>}><Txt>{intro}</Txt>{error!==''&&<Txt v="strong">{error}</Txt>}<Txt v="small" muted lines={8}>{message}</Txt></Sheet>;
 }
 /** Aluno recebe treino do professor; professor recebe a evolução do aluno. */
-export function ReceiveSheet({onClose}:{onClose:()=>void}){
+export function ReceiveSheet({onClose,onPlan}:{onClose:()=>void;onPlan?:(plan:PlanPayload)=>void}){
   const {index,student,updateStudent}=useStore();const show=useDialog();
   const [text,setText]=useState('');const [error,setError]=useState('');
   const coach=index.mode==='coach';
   const save=(job:Promise<void>,title:string,body:string)=>job.then(()=>{onClose();show({title,text:body});}).catch(e=>setError(errorText(e)));
   function receive(){
-    if(!student)return;
     try{
       const data=decodeCode(text);
+      if(onPlan&&data.kind==='plan'){onPlan(data);onClose();return;}
+      if(!student){if(data.kind==='progress')throw new Error('Este código traz a evolução de um aluno. Peça ao seu professor o código do treino.');return;}
       if(data.kind==='progress'){
         if(!coach)throw new Error('Este código traz a evolução de um aluno. Peça ao seu professor o código do treino.');
         const {added}=applyProgress(student,data);

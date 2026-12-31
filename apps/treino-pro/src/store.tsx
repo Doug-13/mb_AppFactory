@@ -57,10 +57,10 @@ function useStoreValue(){
     if(alive)setLoaded(true);
   })();return()=>{alive=false;};},[load]);
 
-  const setMode=useCallback((mode:Mode,ownerName:string)=>enqueue(async()=>{
+  const setMode=useCallback((mode:Mode,ownerName:string,prepare?:(s:Student)=>Student)=>enqueue(async()=>{
     let next:Index={...indexRef.current,mode,ownerName:ownerName.trim()};
     if(mode==='solo'){
-      if(!next.soloId){const s=emptyStudent(next.ownerName);await writeJson(studentKey(s.id),s);next={...next,soloId:s.id,roster:[...next.roster,summary(s)]};}
+      if(!next.soloId){const blank=emptyStudent(next.ownerName),s=prepare?prepare(blank):blank;await writeJson(studentKey(s.id),s);next={...next,soloId:s.id,roster:[...next.roster,summary(s)]};}
       await load(next.soloId!);
     }
     await saveIndex(next);

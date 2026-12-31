@@ -5,12 +5,14 @@ import * as SplashScreen from 'expo-splash-screen';
 import {useFonts} from 'expo-font';
 import {BarlowCondensed_600SemiBold} from '@expo-google-fonts/barlow-condensed/600SemiBold';
 import {BarlowCondensed_700Bold} from '@expo-google-fonts/barlow-condensed/700Bold';
+import {AccountProvider} from '@appfactory/account';
 import {AppearanceProvider} from '@appfactory/appearance';
 import {DialogProvider,Page,Txt} from './src/ui';
 import {NavProvider,useNav} from './src/nav';
 import {StoreProvider,useStore} from './src/store';
 import {RemindersProvider} from './src/reminders';
 import {useTheme} from './src/theme';
+import {Restoring,SignIn,useSignInGate} from './src/screens/SignIn';
 import {Welcome} from './src/screens/Welcome';
 import {Roster} from './src/screens/Roster';
 import {StudentArea} from './src/screens/StudentArea';
@@ -32,14 +34,19 @@ import {StepsProvider} from './src/steps';
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
 
 function Main(){
-  const {loaded,failure,index,student}=useStore();
-  const {route}=useNav();
+  const {owner,restore,loaded,failure,index,student}=useStore();
+  const {route,reset}=useNav();
   const [tab,setTab]=useState<TabId>('today');
   const t=useTheme();
-  useEffect(()=>{if(loaded)void SplashScreen.hideAsync().catch(()=>{});},[loaded]);
+  const signIn=useSignInGate();
+  const ready=loaded&&!signIn.pending;
+  useEffect(()=>{if(ready||failure||restore!=='idle')void SplashScreen.hideAsync().catch(()=>{});},[ready,failure,restore]);
+  useEffect(()=>reset(),[owner]);
   useEffect(()=>setTab('today'),[student?.id]);
   if(failure)return <Page title="Não foi possível abrir seus dados"><Txt>{failure}</Txt><Txt muted>Feche e abra o aplicativo de novo. Nada do que você salvou foi apagado.</Txt></Page>;
-  if(!loaded)return <View style={{flex:1,justifyContent:'center',backgroundColor:t.background}}><ActivityIndicator size="large" color={t.text}/></View>;
+  if(restore!=='idle')return <Restoring/>;
+  if(!ready)return <View style={{flex:1,justifyContent:'center',backgroundColor:t.background}}><ActivityIndicator size="large" color={t.text}/></View>;
+  if(signIn.open)return <SignIn onSkip={signIn.skip}/>;
   if(!index.mode)return <Welcome/>;
   if(route?.name==='settings')return <Settings/>;
   if(route?.name==='reminders')return <Reminders/>;
@@ -61,5 +68,5 @@ function Main(){
 export default function App(){
   const [ready,error]=useFonts({BarlowCondensed_600SemiBold,BarlowCondensed_700Bold});
   if(!ready&&!error)return null;
-  return <SafeAreaProvider><AppearanceProvider><StoreProvider><RemindersProvider><StepsProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StepsProvider></RemindersProvider></StoreProvider></AppearanceProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AppearanceProvider><AccountProvider scheme="appfactory-treino-pro"><StoreProvider><RemindersProvider><StepsProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StepsProvider></RemindersProvider></StoreProvider></AccountProvider></AppearanceProvider></SafeAreaProvider>;
 }

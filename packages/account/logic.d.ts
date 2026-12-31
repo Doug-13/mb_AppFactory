@@ -1,0 +1,12 @@
+export type AccountUser={id:string;email:string;name:string};
+export type KeyValue={getItem(key:string):Promise<string|null>;setItem(key:string,value:string):Promise<void>;removeItem(key:string):Promise<void>};
+export function normalizeEmail(text:string):string;
+export function isEmail(text:string):boolean;
+export function normalizeCode(text:string):string;
+export function isCode(text:string):boolean;
+export function redirectUrl(scheme:string):string;
+export function readRedirect(url:string):{code:string|null;cancelled:boolean;error:string|null};
+export function toUser(user:unknown):AccountUser|null;
+export function storedUser(raw:string|null):AccountUser|null;
+export function accountErrorText(error:unknown):string;
+export function chunkedStore(backend:KeyValue,size?:number):KeyValue;

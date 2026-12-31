@@ -11,7 +11,8 @@
 - Treino Pro: área de dicas de treino, alimentação e descanso e números sobre saúde, com fonte em cada item, e dica do dia.
 - Treino Pro: atividades fora da academia (corrida, futebol, vôlei e outras), distância nos aparelhos de cardio, calorias estimadas e relatório do ano.
 - Treino Pro: passos do celular pelo Health Connect, em Hoje e no relatório do ano. O Android mínimo passa a ser o 8.
-- Novos pacotes packages/reminders, packages/appearance e packages/steps, para usar em qualquer app.
+- Treino Pro: imagem para postar treinos, atividades e o ano, com ou sem foto, em formato de story ou feed.
+- Novos pacotes packages/reminders, packages/appearance, packages/steps e packages/post, para usar em qualquer app.
 - Novo pacote packages/training com as regras do Treino Pro e testes.
 - packages/database: função removeKey.
 

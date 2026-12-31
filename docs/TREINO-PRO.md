@@ -25,6 +25,7 @@ O logo é um T formado por uma barra com anilhas. O original está em `apps/trei
 - As letras vêm da posição na lista, até o G. O histórico guarda a letra do dia.
 - Cada série começa com a carga usada na última vez. Mudar a carga de uma série atualiza as seguintes que tinham o mesmo valor.
 - Só as séries marcadas entram no histórico. O treino em andamento é gravado a cada toque e continua se o app for fechado.
+- Cardio (esteira, bicicleta, elíptico e outros) é medido em minutos. Prancha e demais exercícios por tempo, em segundos. O histórico guarda sempre segundos.
 - O histórico de cargas é ligado ao nome do exercício, por isso sobrevive à troca do treino.
 
 ## Professor e aluno em aparelhos diferentes
@@ -32,6 +33,9 @@ O professor envia uma mensagem com um código (`TREINOPRO1...`) pelo WhatsApp ou
 
 ## Desenhos dos exercícios
 Os exercícios da lista têm desenho próprio, com o músculo principal em vermelho. São vetores originais, gerados pelo código em `packages/training/figures.js`, sem imagens de terceiros. Cada exercício guarda só a posição inicial e a final, e por isso o mesmo desenho aparece parado nas listas e em movimento durante o treino. Exercício criado pela pessoa mostra o corpo com o grupo muscular em destaque. Um professor deve revisar as posturas antes da publicação.
+
+## Dicas
+Conteúdo só informativo, em `packages/training/tips.js`: dicas de treino, alimentação e descanso, e números sobre atividade física e saúde. Cada item cita e abre a fonte; os textos ficam no app e funcionam sem internet. O aluno tem uma aba e a dica do dia em Hoje; o professor abre pela lista de alunos. Um profissional deve revisar os textos antes da publicação, e os números precisam de atualização quando saírem novas edições das fontes.
 
 ## Lembretes
 Agendados no próprio aparelho, sem servidor.

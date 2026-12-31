@@ -44,6 +44,11 @@ function formatNumber(value) {
   const [whole,fraction] = String(Math.round(value*100)/100).split('.');
   return whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(fraction?','+fraction:'');
 }
+/** Cardio é medido em minutos na tela; o histórico e a troca por código guardam sempre segundos. */
+const MAX_MINUTES = 600;
+function usesMinutes(e) { return e.timed && e.group==='Cardio'; }
+function minutesText(seconds) { return inputNumber(seconds/60); }
+function minutesToSeconds(text) { return Math.round((parseNumber(text,MAX_MINUTES)||0)*60); }
 /** Texto que pode voltar para um campo editável: sem separador de milhar. */
 function inputNumber(value) { return String(Math.round(value*100)/100).replace('.',','); }
 
@@ -94,17 +99,18 @@ function startSession(student, index, now = Date.now()) {
   return {id:newId(),workoutId:w.id,letter:letterOf(index),workoutName:w.name,startedAt:now,entries:w.exercises.map(e=>{
     const last = lastEntry(student.sessions,e.name);
     const planned = (String(e.reps).match(/\d+/)||[''])[0];
-    return {exerciseId:e.id,name:e.name,group:e.group,timed:e.timed,sets:Array.from({length:e.sets},(_,i)=>{
+    const minutes = usesMinutes(e);
+    return {exerciseId:e.id,name:e.name,group:e.group,timed:e.timed,minutes,sets:Array.from({length:e.sets},(_,i)=>{
       const old = last && last.entry.timed===e.timed ? last.entry.sets[Math.min(i,last.entry.sets.length-1)] : null;
       const load = old ? old.load : e.load;
-      return {load:load?inputNumber(load):'',reps:planned,done:false};
+      return {load:load?inputNumber(load):'',reps:minutes&&planned?minutesText(Number(planned)):planned,done:false};
     })};
   })};
 }
 function finishSession(active, now = Date.now()) {
   const entries = [];
   for (const e of active.entries) {
-    const sets = e.sets.filter(s=>s.done).map(s=>({load:parseNumber(s.load)||0,reps:parseNumber(s.reps)||0}));
+    const sets = e.sets.filter(s=>s.done).map(s=>({load:parseNumber(s.load)||0,reps:e.minutes?minutesToSeconds(s.reps):parseNumber(s.reps)||0}));
     if (sets.length) entries.push({name:e.name,group:e.group,timed:e.timed,sets});
   }
   if (!entries.length) throw new Error('Marque pelo menos uma série antes de concluir.');
@@ -198,7 +204,7 @@ function decodeCode(text) {
   if (!d || typeof d!=='object') throw invalid();
   const height = d.h==null?null:num(d.h,300);
   if (d.k==='p') return {kind:'plan',ref:str(d.r,40),name:str(d.n,80),goal:str(d.g,200),height,measures:readMeasures(d.m),workouts:list(d.w,MAX_WORKOUTS).map(w=>{list(w,3);return {id:str(w[0],40),name:str(w[1],80),exercises:list(w[2],MAX_EXERCISES).map(e=>{list(e,9);return {id:str(e[0],40),name:str(e[1],80),group:str(e[2],40),sets:Math.max(1,Math.round(num(e[3],20))),reps:str(e[4],20),load:e[5]===null?null:num(e[5],9999),rest:Math.round(num(e[6],3600)),note:str(e[7],300),timed:e[8]===1};})};})};
-  if (d.k==='e') return {kind:'progress',ref:d.r===null?null:str(d.r,40),name:str(d.n,80),measures:readMeasures(d.m),sessions:list(d.s,12).map(x=>{list(x,7);const letter=str(x[2],1);if(!/^[A-Z]$/.test(letter))throw invalid();return {id:str(x[0],40),workoutId:str(x[1],40),letter,workoutName:str(x[3],80),startedAt:num(x[4],TIME),finishedAt:num(x[5],TIME),entries:list(x[6],MAX_EXERCISES).map(e=>{list(e,4);return {name:str(e[0],80),group:str(e[1],40),timed:e[2]===1,sets:list(e[3],20).map(t=>{list(t,2);return {load:num(t[0],9999),reps:num(t[1],9999)};})};})};})};
+  if (d.k==='e') return {kind:'progress',ref:d.r===null?null:str(d.r,40),name:str(d.n,80),measures:readMeasures(d.m),sessions:list(d.s,12).map(x=>{list(x,7);const letter=str(x[2],1);if(!/^[A-Z]$/.test(letter))throw invalid();return {id:str(x[0],40),workoutId:str(x[1],40),letter,workoutName:str(x[3],80),startedAt:num(x[4],TIME),finishedAt:num(x[5],TIME),entries:list(x[6],MAX_EXERCISES).map(e=>{list(e,4);return {name:str(e[0],80),group:str(e[1],40),timed:e[2]===1,sets:list(e[3],20).map(t=>{list(t,2);return {load:num(t[0],9999),reps:num(t[1],MAX_MINUTES*60)};})};})};})};
   throw invalid();
 }
 const merge = (mine,theirs) => { const ids=new Set(mine.map(x=>x.id)); return [...mine,...theirs.filter(x=>!ids.has(x.id))]; };
@@ -233,4 +239,4 @@ function measureReminder(every, measures, time, now = Date.now()) {
   }
 }
 const {figure,bodyMap}=require('./figures');
-module.exports={trainingReminders,measureReminder,figure,bodyMap,METRICS,LIBRARY,TIMED,MAX_WORKOUTS,MAX_EXERCISES,newId,letterOf,parseNumber,formatNumber,emptyStudent,newExercise,templateAB,nextWorkoutIndex,lastEntry,startSession,finishSession,newRecords,volume,countSets,loadHistory,trainedExercises,weekStart,weekDays,weeklyCounts,metricHistory,bmi,encodePlan,encodeProgress,decodeCode,applyPlan,applyProgress};
+module.exports={usesMinutes,minutesText,minutesToSeconds,MAX_MINUTES,trainingReminders,measureReminder,figure,bodyMap,METRICS,LIBRARY,TIMED,MAX_WORKOUTS,MAX_EXERCISES,newId,letterOf,parseNumber,formatNumber,emptyStudent,newExercise,templateAB,nextWorkoutIndex,lastEntry,startSession,finishSession,newRecords,volume,countSets,loadHistory,trainedExercises,weekStart,weekDays,weeklyCounts,metricHistory,bmi,encodePlan,encodeProgress,decodeCode,applyPlan,applyProgress};

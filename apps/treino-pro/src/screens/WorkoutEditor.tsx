@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Pressable,Switch,View} from 'react-native';
-import {LIBRARY,MAX_EXERCISES,letterOf,newExercise,parseNumber} from '@appfactory/training';
+import {LIBRARY,MAX_EXERCISES,letterOf,minutesText,minutesToSeconds,newExercise,parseNumber,usesMinutes} from '@appfactory/training';
 import type {PlanExercise,Workout} from '@appfactory/training';
 import {Button,Card,Chips,Empty,Field,Icon,IconButton,Page,Plate,Sheet,Stepper,Txt,errorText,useDialog} from '../ui';
 import {useLeaveGuard,useNav} from '../nav';
@@ -56,20 +56,20 @@ function Picker({used,onPick,onClose}:{used:string[];onPick:(e:PlanExercise)=>vo
   </Sheet>;
 }
 function ExerciseSheet({value,onSave,onRemove,onClose}:{value:PlanExercise;onSave:(e:PlanExercise)=>void;onRemove:()=>void;onClose:()=>void}){
-  const [e,setE]=useState(value);const [load,setLoad]=useState(value.load===null?'':String(value.load).replace('.',','));const [errors,setErrors]=useState<{load?:string;reps?:string}>({});
+  const [e,setE]=useState(()=>usesMinutes(value)&&/^\d+$/.test(value.reps)?{...value,reps:minutesText(Number(value.reps))}:value);const minutes=usesMinutes(e);const [load,setLoad]=useState(value.load===null?'':String(value.load).replace('.',','));const [errors,setErrors]=useState<{load?:string;reps?:string}>({});
   function save(){
     let kg:number|null=null;const next:typeof errors={};
     try{kg=parseNumber(load,1500);}catch(x){next.load=errorText(x);}
-    const reps=e.reps.trim();
-    if(!/\d/.test(reps))next.reps='Informe um número.';else if(e.timed&&!/^\d+$/.test(reps))next.reps='Use só o número de segundos.';
+    let reps=e.reps.trim();
+    if(!/\d/.test(reps))next.reps='Informe um número.';else if(minutes){try{const total=minutesToSeconds(reps);if(total>0)reps=String(total);else next.reps='Informe um tempo maior que zero.';}catch(x){next.reps=errorText(x);}}else if(e.timed&&!/^\d+$/.test(reps))next.reps='Use só o número de segundos.';
     setErrors(next);if(!next.load&&!next.reps)onSave({...e,reps,load:kg,note:e.note.trim()});
   }
   return <Sheet title={value.name} onClose={onClose} footer={<Button title="Pronto" onPress={save}/>}>
     <View style={{alignItems:'center'}}><MovingFigure name={value.name} group={value.group} size={168}/></View>
     <Stepper label="Séries" value={e.sets} min={1} max={12} onChange={sets=>setE({...e,sets})}/>
-    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:48}}><Txt v="strong">Contar por tempo</Txt><Switch accessibilityLabel="Contar por tempo" value={e.timed} onValueChange={timed=>setE({...e,timed,reps:timed?'30':'10-12'})}/></View>
+    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:48}}><Txt v="strong">Contar por tempo</Txt><Switch accessibilityLabel="Contar por tempo" value={e.timed} onValueChange={timed=>setE({...e,timed,reps:!timed?'10-12':e.group==='Cardio'?'10':'30'})}/></View>
     <View style={{flexDirection:'row',gap:12}}>
-      <View style={{flex:1}}><Field label={e.timed?'Tempo':'Repetições'} suffix={e.timed?'s':undefined} keyboardType={e.timed?'number-pad':'numbers-and-punctuation'} value={e.reps} maxLength={12} error={errors.reps} onChangeText={reps=>setE({...e,reps})}/></View>
+      <View style={{flex:1}}><Field label={e.timed?'Tempo':'Repetições'} suffix={minutes?'min':e.timed?'s':undefined} keyboardType={minutes?'decimal-pad':e.timed?'number-pad':'numbers-and-punctuation'} value={e.reps} maxLength={12} error={errors.reps} onChangeText={reps=>{setE({...e,reps});setErrors({...errors,reps:undefined});}}/></View>
       <View style={{flex:1}}><Field label="Carga inicial" suffix="kg" keyboardType="decimal-pad" value={load} maxLength={7} placeholder="Opcional" error={errors.load} onChangeText={setLoad}/></View>
     </View>
     <Stepper label="Descanso" value={e.rest} min={0} max={300} step={15} format={restLabel} onChange={rest=>setE({...e,rest})}/>

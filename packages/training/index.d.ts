@@ -1,7 +1,7 @@
 export type PlanExercise = {id:string;name:string;group:string;sets:number;reps:string;load:number|null;rest:number;note:string;timed:boolean};
 export type Workout = {id:string;name:string;exercises:PlanExercise[]};
 export type SetLog = {load:string;reps:string;done:boolean};
-export type EntryLog = {exerciseId:string;name:string;group:string;timed:boolean;sets:SetLog[]};
+export type EntryLog = {exerciseId:string;name:string;group:string;timed:boolean;/** O campo de tempo está em minutos. */minutes?:boolean;sets:SetLog[]};
 export type ActiveSession = {id:string;workoutId:string;letter:string;workoutName:string;startedAt:number;entries:EntryLog[]};
 export type DoneSet = {load:number;reps:number};
 export type DoneEntry = {name:string;group:string;timed:boolean;sets:DoneSet[]};
@@ -54,3 +54,7 @@ export function figure(name:string,t?:number):Shape[]|null;
 export function bodyMap(groups:string[]):Shape[];
 export function trainingReminders(settings:{days:number[];time:number},sessions:Session[],now?:number,weeks?:number):number[];
 export function measureReminder(every:number,measures:Measure[],time:number,now?:number):number|null;
+export const MAX_MINUTES:number;
+export function usesMinutes(e:{timed:boolean;group:string}):boolean;
+export function minutesText(seconds:number):string;
+export function minutesToSeconds(text:string):number;

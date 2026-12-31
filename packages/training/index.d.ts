@@ -43,3 +43,12 @@ export function encodeProgress(student:Student):string;
 export function decodeCode(text:string):PlanPayload|ProgressPayload;
 export function applyPlan(student:Student,plan:PlanPayload):Student;
 export function applyProgress(student:Student,progress:ProgressPayload):{student:Student;added:number};
+export type ShapeColor = 'body'|'far'|'gear'|'metal'|'muscle'|'gap';
+export type Shape =
+  |{kind:'line';pts:[number,number][];w:number;c:ShapeColor}
+  |{kind:'shape';pts:[number,number][];w:number;c:ShapeColor}
+  |{kind:'dot'|'ring'|'plate';x:number;y:number;r:number;c:ShapeColor}
+  |{kind:'box';x:number;y:number;w:number;h:number;c:ShapeColor}
+  |{kind:'arc';from:[number,number];via:[number,number];to:[number,number];w:number;c:ShapeColor};
+export function figure(name:string,t?:number):Shape[]|null;
+export function bodyMap(groups:string[]):Shape[];

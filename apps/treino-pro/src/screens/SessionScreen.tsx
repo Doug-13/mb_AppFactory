@@ -8,6 +8,7 @@ import {useNav} from '../nav';
 import {useStore} from '../store';
 import {plateOf,useTheme} from '../theme';
 import {clock,entryLine,plural,relativeDay} from '../format';
+import {ExerciseFigure,MovingFigure} from '../Figure';
 
 type Rest={endsAt:number;name:string};
 const valid=(s:SetLog)=>{try{parseNumber(s.load,1500);return (parseNumber(s.reps)??0)>0;}catch{return false;}};
@@ -73,11 +74,12 @@ function Exercise({entry:e,letter,open,note,target,onToggle,onEdit,onCheck,onAdd
   const input=(k:number,field:'load'|'reps',label:string)=>{const s=e.sets[k]!;return <TextInput accessibilityLabel={`${label}, série ${k+1}`} value={s[field]} onChangeText={v=>onEdit(k,{[field]:v.replace(/[^\d.,]/g,'')})} keyboardType={field==='load'?'decimal-pad':'number-pad'} maxLength={7} selectTextOnFocus placeholder={field==='load'?'–':'0'} placeholderTextColor={t.muted} style={{flex:1,minWidth:0,minHeight:48,borderRadius:12,backgroundColor:t.sunken,color:t.text,textAlign:'center',fontFamily:'BarlowCondensed_600SemiBold',fontSize:22,paddingVertical:4}}/>;};
   return <Card style={{gap:10,paddingVertical:8}}>
     <Pressable accessibilityRole="button" accessibilityState={{expanded:open}} accessibilityLabel={`${e.name}, ${done} de ${e.sets.length} séries`} onPress={onToggle} style={{minHeight:52,flexDirection:'row',alignItems:'center',gap:12}}>
+      {!open&&<ExerciseFigure name={e.name} group={e.group}/>}
       <View style={{flex:1}}><Txt v={open?'heading':'strong'} muted={all&&!open}>{e.name}</Txt>{!open&&<Txt v="small" muted>{all?'Concluído':`${done} de ${plural(e.sets.length,'série','séries')}`}</Txt>}</View>
       <Icon name={all?'checkmark-circle':open?'chevron-up':'chevron-down'} color={all?t.good:t.muted}/>
     </Pressable>
     {open&&<>
-      <Txt v="small" muted>{last?`Última vez, ${relativeDay(last.at)}: ${entryLine(last.entry)}`:'Primeira vez neste exercício. Anote a carga que usar.'}{target&&!e.timed?`\nMeta: ${target} repetições`:''}</Txt>
+      <View style={{flexDirection:'row',gap:14,alignItems:'center'}}><MovingFigure name={e.name} group={e.group}/><Txt v="small" muted style={{flex:1}}>{last?`Última vez, ${relativeDay(last.at)}: ${entryLine(last.entry)}`:'Primeira vez neste exercício. Anote a carga que usar.'}{target&&!e.timed?`\nMeta: ${target} repetições`:''}</Txt></View>
       {note!==''&&<View style={{flexDirection:'row',gap:8,backgroundColor:t.sunken,borderRadius:12,padding:12}}><Icon name="chatbubble-ellipses-outline" size={18}/><Txt v="small" style={{flex:1}}>{note}</Txt></View>}
       <View style={{flexDirection:'row',gap:10}}><Txt v="small" muted style={{width:24}}>Nº</Txt><Txt v="small" muted style={{flex:1,textAlign:'center'}}>kg</Txt><Txt v="small" muted style={{flex:1,textAlign:'center'}}>{e.timed?'segundos':'repetições'}</Txt><View style={{width:52}}/></View>
       {e.sets.map((s,k)=><View key={k} style={{flexDirection:'row',alignItems:'center',gap:10}}>

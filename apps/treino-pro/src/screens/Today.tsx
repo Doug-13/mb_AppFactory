@@ -7,6 +7,7 @@ import {useStore} from '../store';
 import {plateOf,useTheme} from '../theme';
 import {WEEKDAYS,planLine,plural,relativeDay} from '../format';
 import {StartPlan} from './StartPlan';
+import {BodyFigure,ExerciseFigure} from '../Figure';
 
 export function Today({goPlan}:{goPlan:()=>void}){
   const {student,active,updateActive}=useStore();const {push}=useNav();const show=useDialog();const t=useTheme();
@@ -47,10 +48,10 @@ export function Today({goPlan}:{goPlan:()=>void}){
       {last&&<Txt v="small" muted>Último: treino {last.letter}, {relativeDay(last.finishedAt)}</Txt>}
     </Card>
     {!active&&others.length>0&&<View style={{gap:10}}><Txt v="heading">Fazer outro treino</Txt>
-      {others.map(({w,i})=><Card key={w.id} label={'Escolher treino '+letterOf(i)} onPress={()=>setChosen(i)} style={{flexDirection:'row',alignItems:'center',padding:14,gap:14}}><Plate letter={letterOf(i)}/><View style={{flex:1}}><Txt v="strong" lines={1}>{w.name}</Txt><Txt v="small" muted>{plural(w.exercises.length,'exercício','exercícios')}</Txt></View></Card>)}
+      {others.map(({w,i})=><Card key={w.id} label={'Escolher treino '+letterOf(i)} onPress={()=>setChosen(i)} style={{flexDirection:'row',alignItems:'center',padding:14,gap:14}}><Plate letter={letterOf(i)}/><View style={{flex:1}}><Txt v="strong" lines={1}>{w.name}</Txt><Txt v="small" muted>{plural(w.exercises.length,'exercício','exercícios')}</Txt></View><BodyFigure size={64} groups={[...new Set(w.exercises.map(e=>e.group))].join('|')}/></Card>)}
     </View>}
     {!active&&workout&&<View style={{gap:10}}><Txt v="heading">No treino {letter}</Txt><Card style={{gap:0,paddingVertical:4}}>
-      {workout.exercises.map((e,i)=><View key={e.id} style={{paddingVertical:12,borderTopWidth:i?1:0,borderColor:t.border,flexDirection:'row',gap:12,alignItems:'center'}}><Txt style={{flex:1}}>{e.name}</Txt><Txt v="small" muted>{planLine(e)}</Txt></View>)}
+      {workout.exercises.map((e,i)=><View key={e.id} style={{paddingVertical:10,borderTopWidth:i?1:0,borderColor:t.border,flexDirection:'row',gap:14,alignItems:'center'}}><ExerciseFigure name={e.name} group={e.group} size={64}/><Txt style={{flex:1}}>{e.name}</Txt><Txt v="small" muted>{planLine(e)}</Txt></View>)}
     </Card></View>}
   </>;
 }

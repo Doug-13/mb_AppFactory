@@ -20,6 +20,9 @@ O modo pode ser trocado em Ajustes sem perder dados.
 ## Professor e aluno em aparelhos diferentes
 O professor envia uma mensagem com um código (`TREINOPRO1...`) pelo WhatsApp ou outro app. O aluno cola a mensagem e recebe treinos e medidas. O aluno pode devolver a evolução do mesmo jeito (medidas e os 12 treinos mais recentes). O código é conferido na chegada, mas **não é criptografado**: quem tiver a mensagem consegue ler os dados. As observações do professor não vão no código.
 
+## Desenhos dos exercícios
+Os exercícios da lista têm desenho próprio, com o músculo principal em vermelho. São vetores originais, gerados pelo código em `packages/training/figures.js`, sem imagens de terceiros. Cada exercício guarda só a posição inicial e a final, e por isso o mesmo desenho aparece parado nas listas e em movimento durante o treino. Exercício criado pela pessoa mostra o corpo com o grupo muscular em destaque. Um professor deve revisar as posturas antes da publicação.
+
 ## Dados
 Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<id>`) e um para o treino em andamento (`treino-pro:v1:active:<id>`). Todo aluno, treino, sessão e medida tem identificador próprio, e a troca por código junta registros sem duplicar. É a base para uma futura sincronização.
 

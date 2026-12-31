@@ -10,6 +10,7 @@
       "package": "com.douglasmello.appfactory.treinopro",
       "versionCode": 1,
       "permissions": ["android.permission.VIBRATE"],
+      "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW"],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#15181D"

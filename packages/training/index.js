@@ -211,4 +211,5 @@ function applyProgress(student, progress) {
   const sessions = merge(student.sessions,progress.sessions), measures = merge(student.measures,progress.measures);
   return {student:{...student,sessions,measures},added:sessions.length-student.sessions.length+measures.length-student.measures.length};
 }
-module.exports={METRICS,LIBRARY,TIMED,MAX_WORKOUTS,MAX_EXERCISES,newId,letterOf,parseNumber,formatNumber,emptyStudent,newExercise,templateAB,nextWorkoutIndex,lastEntry,startSession,finishSession,newRecords,volume,countSets,loadHistory,trainedExercises,weekStart,weekDays,weeklyCounts,metricHistory,bmi,encodePlan,encodeProgress,decodeCode,applyPlan,applyProgress};
+const {figure,bodyMap}=require('./figures');
+module.exports={figure,bodyMap,METRICS,LIBRARY,TIMED,MAX_WORKOUTS,MAX_EXERCISES,newId,letterOf,parseNumber,formatNumber,emptyStudent,newExercise,templateAB,nextWorkoutIndex,lastEntry,startSession,finishSession,newRecords,volume,countSets,loadHistory,trainedExercises,weekStart,weekDays,weeklyCounts,metricHistory,bmi,encodePlan,encodeProgress,decodeCode,applyPlan,applyProgress};

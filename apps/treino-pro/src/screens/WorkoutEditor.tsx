@@ -7,6 +7,7 @@ import {useLeaveGuard,useNav} from '../nav';
 import {useStore} from '../store';
 import {useTheme} from '../theme';
 import {planLine,restLabel} from '../format';
+import {ExerciseFigure,MovingFigure} from '../Figure';
 
 export function WorkoutEditor({index}:{index:number}){
   const {student,updateStudent,active}=useStore();const {back,leave}=useNav();const show=useDialog();const t=useTheme();
@@ -29,8 +30,8 @@ export function WorkoutEditor({index}:{index:number}){
     <View style={{flexDirection:'row',gap:16,alignItems:'flex-end'}}><Plate letter={letter} size={60}/><View style={{flex:1}}><Field label="Nome do treino" value={draft.name} onChangeText={name=>setDraft({...draft,name})} maxLength={80} placeholder="Ex.: Peito e tríceps"/></View></View>
     {active?.workoutId===saved.id&&<Txt v="small" muted>Este treino está em andamento. As mudanças valem a partir do próximo.</Txt>}
     {list.length===0&&<Empty icon="add-circle-outline" title="Nenhum exercício ainda" text="Escolha na lista ou crie um exercício com o nome que vocês usam."/>}
-    {list.map((e,i)=><Card key={e.id} style={{padding:6,paddingLeft:16,flexDirection:'row',alignItems:'center',gap:0}}>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Editar '+e.name} onPress={()=>setEditing(e)} style={{flex:1,paddingVertical:10,gap:2}}><Txt v="strong">{e.name}</Txt><Txt v="small" muted>{planLine(e)}{e.rest?' · descanso '+restLabel(e.rest):''}</Txt>{e.note!==''&&<Txt v="small" muted lines={1}>{e.note}</Txt>}</Pressable>
+    {list.map((e,i)=><Card key={e.id} style={{padding:6,paddingLeft:10,flexDirection:'row',alignItems:'center',gap:0}}>
+      <Pressable accessibilityRole="button" accessibilityLabel={'Editar '+e.name} onPress={()=>setEditing(e)} style={{flex:1,paddingVertical:6,gap:12,flexDirection:'row',alignItems:'center'}}><ExerciseFigure name={e.name} group={e.group}/><View style={{flex:1,gap:2}}><Txt v="strong">{e.name}</Txt><Txt v="small" muted>{planLine(e)}{e.rest?' · descanso '+restLabel(e.rest):''}</Txt>{e.note!==''&&<Txt v="small" muted lines={1}>{e.note}</Txt>}</View></Pressable>
       <IconButton name="chevron-up" label={`Subir ${e.name}`} disabled={i===0} onPress={()=>move(i,-1)}/>
       <IconButton name="chevron-down" label={`Descer ${e.name}`} disabled={i===list.length-1} onPress={()=>move(i,1)}/>
     </Card>)}
@@ -49,8 +50,8 @@ function Picker({used,onPick,onClose}:{used:string[];onPick:(e:PlanExercise)=>vo
     <Field label="Buscar ou criar" value={query} onChangeText={setQuery} maxLength={80} placeholder="Ex.: supino" autoCorrect={false}/>
     {(!q||!exact)&&<Chips items={LIBRARY.map(g=>({id:g.group,label:g.group}))} value={group} onChange={setGroup}/>}
     {q!==''&&!exact&&<Button title={`Criar "${query.trim()}" em ${group}`} kind="secondary" icon="add" onPress={()=>onPick(newExercise(query.trim(),group))}/>}
-    <View>{found.map(f=><Pressable key={f.name} accessibilityRole="button" onPress={()=>onPick(newExercise(f.name,f.group))} style={({pressed})=>({minHeight:52,flexDirection:'row',alignItems:'center',borderBottomWidth:1,borderColor:t.border,opacity:pressed?.5:1})}>
-      <Txt style={{flex:1}}>{f.name}</Txt>{q!==''&&<Txt v="small" muted>{f.group}  </Txt>}{used.includes(f.name)?<Txt v="small" muted>já está no treino</Txt>:<Icon name="add" color={t.muted}/>}
+    <View>{found.map(f=><Pressable key={f.name} accessibilityRole="button" accessibilityLabel={f.name} onPress={()=>onPick(newExercise(f.name,f.group))} style={({pressed})=>({minHeight:52,paddingVertical:8,gap:14,flexDirection:'row',alignItems:'center',borderBottomWidth:1,borderColor:t.border,opacity:pressed?.5:1})}>
+      <ExerciseFigure name={f.name} group={f.group} size={64}/><Txt style={{flex:1}}>{f.name}</Txt>{q!==''&&<Txt v="small" muted>{f.group}</Txt>}{used.includes(f.name)?<Txt v="small" muted>já está no treino</Txt>:<Icon name="add" color={t.muted}/>}
     </Pressable>)}</View>
   </Sheet>;
 }
@@ -64,6 +65,7 @@ function ExerciseSheet({value,onSave,onRemove,onClose}:{value:PlanExercise;onSav
     setErrors(next);if(!next.load&&!next.reps)onSave({...e,reps,load:kg,note:e.note.trim()});
   }
   return <Sheet title={value.name} onClose={onClose} footer={<Button title="Pronto" onPress={save}/>}>
+    <View style={{alignItems:'center'}}><MovingFigure name={value.name} group={value.group} size={168}/></View>
     <Stepper label="Séries" value={e.sets} min={1} max={12} onChange={sets=>setE({...e,sets})}/>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:48}}><Txt v="strong">Contar por tempo</Txt><Switch accessibilityLabel="Contar por tempo" value={e.timed} onValueChange={timed=>setE({...e,timed,reps:timed?'30':'10-12'})}/></View>
     <View style={{flexDirection:'row',gap:12}}>

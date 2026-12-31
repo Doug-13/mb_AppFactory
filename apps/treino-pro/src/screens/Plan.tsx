@@ -1,16 +1,16 @@
 import React,{useState} from 'react';
 import {View} from 'react-native';
 import {MAX_WORKOUTS,encodePlan,letterOf,newId} from '@appfactory/training';
-import {Button,Card,Icon,Plate,Txt,errorText,useDialog} from '../ui';
+import {Button,Card,Plate,Txt,errorText,useDialog} from '../ui';
 import {useNav} from '../nav';
 import {useStore} from '../store';
-import {useTheme} from '../theme';
 import {plural} from '../format';
 import {StartPlan} from './StartPlan';
+import {BodyFigure} from '../Figure';
 import {ReceiveSheet,SendSheet} from './Exchange';
 
 export function Plan(){
-  const {index,student,updateStudent}=useStore();const {push}=useNav();const show=useDialog();const t=useTheme();
+  const {index,student,updateStudent}=useStore();const {push}=useNav();const show=useDialog();
   const [message,setMessage]=useState('');const [receive,setReceive]=useState(false);
   if(!student)return null;
   const coach=index.mode==='coach',n=student.workouts.length;
@@ -22,7 +22,7 @@ export function Plan(){
     {student.workouts.map((w,i)=>{const groups=[...new Set(w.exercises.map(e=>e.group))].join(', ');return <Card key={w.id} label={`Editar treino ${letterOf(i)}, ${w.name}`} onPress={()=>push({name:'workout',index:i})} style={{flexDirection:'row',alignItems:'center',gap:16}}>
       <Plate letter={letterOf(i)} size={56}/>
       <View style={{flex:1,gap:2}}><Txt v="heading" lines={2}>{w.name}</Txt><Txt v="small" muted lines={2}>{w.exercises.length?plural(w.exercises.length,'exercício','exercícios')+' · '+groups:'Sem exercícios ainda'}</Txt></View>
-      <Icon name="chevron-forward" color={t.muted}/>
+      {w.exercises.length>0&&<BodyFigure size={72} groups={[...new Set(w.exercises.map(e=>e.group))].join('|')}/>}
     </Card>;})}
     {n<MAX_WORKOUTS&&<Button title={'Adicionar treino '+letterOf(n)} kind="secondary" icon="add" onPress={()=>void add()}/>}
     {coach?<Button title="Enviar para o celular do aluno" icon="paper-plane-outline" onPress={send}/>:<Button title="Receber do professor" kind="secondary" icon="download-outline" onPress={()=>setReceive(true)}/>}

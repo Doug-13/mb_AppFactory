@@ -6,3 +6,6 @@ export async function readJson<T>(key:string, fallback:T):Promise<T>{
 export async function writeJson<T>(key:string,value:T):Promise<void>{
   await Storage.setItem(key,JSON.stringify(value));
 }
+export async function removeKey(key:string):Promise<void>{
+  await Storage.removeItem(key);
+}

@@ -1,5 +1,19 @@
 # Changelog
 
+## Não lançado
+- Novo app Treino Pro: alunos, medidas, treinos A a G em sequência, treino em andamento com descanso, histórico, gráficos e troca de dados entre professor e aluno por código.
+- Desenhos originais dos exercícios do Treino Pro, parados nas listas e em movimento no treino.
+- Treino Pro: lembretes de treino, medidas e fim do descanso, e tema do aparelho, claro ou escuro.
+- Treino Pro: novo logo e apresentação inicial para aluno e professor.
+- Treino Pro: esteira e demais exercícios de cardio medidos em minutos.
+- Treino Pro: área de dicas de treino, alimentação e descanso e números sobre saúde, com fonte em cada item, e dica do dia.
+- Treino Pro: atividades fora da academia (corrida, futebol, vôlei e outras), distância nos aparelhos de cardio, calorias estimadas e relatório do ano.
+- Treino Pro: passos do celular pelo Health Connect, em Hoje e no relatório do ano. O Android mínimo passa a ser o 8.
+- Treino Pro: imagem para postar treinos, atividades e o ano, com ou sem foto, em formato de story ou feed.
+- Novos pacotes packages/reminders, packages/appearance, packages/steps e packages/post, para usar em qualquer app.
+- Novo pacote packages/training com as regras do Treino Pro e testes.
+- packages/database: função removeKey.
+
 ## 0.1.0 — 2026-12-31
 - Monorepo Expo SDK 54 com dez projetos e quatro bibliotecas compartilhadas.
 - MVP Orçamento Pro: edição e histórico, validação de itens, desconto, status, SQLite, empresa, PDF e compartilhamento.

@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "Treino Pro",
+    "slug": "treino-pro",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.douglasmello.appfactory.treinopro",
+      "versionCode": 1,
+      "permissions": ["android.permission.VIBRATE", "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.health.READ_STEPS"],
+      "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW"],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-mono.png",
+        "backgroundColor": "#111418"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.treinopro",
+      "buildNumber": "1",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive-icon.png",
+          "imageWidth": 220,
+          "backgroundColor": "#111418"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#B8FF2C"
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Tire uma foto para postar com os dados do treino.",
+          "photosPermission": "Escolha uma foto para postar com os dados do treino.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ]
+  }
+}

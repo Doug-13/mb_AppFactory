@@ -7,6 +7,8 @@
 - packages/database oferece readJson/writeJson usando expo-sqlite/kv-store. Os dados de cada app permanecem no sandbox do próprio aplicativo. O MVP salva um único documento JSON para evitar atualização parcial entre orçamento e número sequencial.
 - packages/documents gera PDF nativo via expo-print e abre a folha nativa de compartilhamento via expo-sharing.
 - scripts/catalog.json define os produtos. scripts/scaffold.cjs cria arquivos faltantes sem sobrescrever os existentes.
+- packages/appearance guarda a escolha de tema (do aparelho, claro ou escuro). Envolva o app em AppearanceProvider e leia useAppearance().scheme; exige expo-sqlite e expo-system-ui.
+- packages/reminders agenda lembretes no aparelho por grupo, com sync(grupo, lista). Exige expo-notifications e o plugin no app.json.
 - package-lock.json é gerado e mantido na raiz.
 
 ## Decisões de v0.1

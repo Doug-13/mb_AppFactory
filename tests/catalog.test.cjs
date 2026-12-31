@@ -4,9 +4,9 @@ const fs=require('node:fs');
 const path=require('node:path');
 const catalog=require('../scripts/catalog.json');
 const root=path.resolve(__dirname,'..');
-test('catálogo de dez apps independentes',()=>{
- assert.equal(catalog.length,10);
- assert.equal(new Set(catalog.map(a=>a.slug)).size,10);
+test('catálogo de onze apps independentes',()=>{
+ assert.equal(catalog.length,11);
+ assert.equal(new Set(catalog.map(a=>a.slug)).size,11);
  const ids=new Set();
  for(const app of catalog){
   const dir=path.join(root,'apps',app.slug);
@@ -19,7 +19,7 @@ test('catálogo de dez apps independentes',()=>{
   assert.equal(config.ios.bundleIdentifier,config.android.package);
   for(const file of ['App.tsx','index.js','tsconfig.json','eas.json','metro.config.js'])assert.ok(fs.existsSync(path.join(dir,file)),app.slug+'/'+file);
  }
- assert.equal(catalog.filter(a=>a.status==='mvp').length,1);
+ assert.equal(catalog.filter(a=>a.status==='mvp').length,2);
 });
 test('gerador idempotente não sobrescreve arquivos',()=>{
  const files=catalog.flatMap(a=>['App.tsx','app.json','package.json'].map(f=>path.join(root,'apps',a.slug,f)));

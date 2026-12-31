@@ -17,9 +17,9 @@ const standard:AccountKit={
 };
 
 /** Entrar, sair e excluir a conta. Não mostra nada enquanto o login não estiver configurado. */
-export function AccountPanel({kit=standard,intro,dataNote}:{kit?:AccountKit;intro:string;dataNote:string}){
+export function AccountPanel({kit=standard,intro,dataNote,deleteNote=dataNote,signOutNote,onDeleted}:{kit?:AccountKit;intro:string;dataNote:string;deleteNote?:string;/** Pede confirmação antes de sair, com este texto. */signOutNote?:string;onDeleted?:()=>Promise<void>}){
   const a=useAccount();
-  const [step,setStep]=useState<'start'|'code'|'delete'>('start');
+  const [step,setStep]=useState<'start'|'code'|'delete'|'leave'>('start');
   const [email,setEmail]=useState('');const [code,setCode]=useState('');
   const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
   const {Text,Button:Btn,Field:Input}=kit;
@@ -37,17 +37,25 @@ export function AccountPanel({kit=standard,intro,dataNote}:{kit?:AccountKit;intr
   if(a.status==='signedIn'){
     if(step==='delete')return <>
       <Text strong>Excluir sua conta?</Text>
-      <Text muted>Ela vale para todos os nossos apps e será apagada em todos eles. Não dá para desfazer. {dataNote}</Text>
+      <Text muted>Ela vale para todos os nossos apps e será apagada em todos eles. Não dá para desfazer. {deleteNote}</Text>
       {failure}
-      <Btn title={busy?'Excluindo...':'Excluir conta'} kind="danger" disabled={busy} onPress={()=>void run(a.deleteAccount,()=>{setStep('start');setEmail('');setNotice('Sua conta foi excluída.');})}/>
+      <Btn title={busy?'Excluindo...':'Excluir conta'} kind="danger" disabled={busy} onPress={()=>void run(()=>a.deleteAccount(onDeleted),()=>{setStep('start');setEmail('');setNotice('Sua conta foi excluída.');})}/>
       <Btn title="Manter conta" kind="secondary" disabled={busy} onPress={()=>go('start')}/>
+    </>;
+    const leave=()=>void run(a.signOut,()=>{setStep('start');setEmail('');});
+    if(step==='leave')return <>
+      <Text strong>Sair da conta?</Text>
+      <Text muted>{signOutNote}</Text>
+      {failure}
+      <Btn title={busy?'Saindo...':'Sair'} disabled={busy} onPress={leave}/>
+      <Btn title="Continuar conectado" kind="secondary" disabled={busy} onPress={()=>go('start')}/>
     </>;
     return <>
       <Text strong>{a.user?.name||a.user?.email||'Conta conectada'}</Text>
       {!!a.user?.name&&!!a.user.email&&<Text muted>{a.user.email}</Text>}
       <Text muted>{dataNote}</Text>
       {failure}
-      <Btn title="Sair" kind="secondary" disabled={busy} onPress={()=>void run(a.signOut,()=>setEmail(''))}/>
+      <Btn title="Sair" kind="secondary" disabled={busy} onPress={()=>signOutNote?go('leave'):leave()}/>
       <Btn title="Excluir conta" kind="secondary" disabled={busy} onPress={()=>go('delete')}/>
     </>;
   }

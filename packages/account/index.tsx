@@ -12,6 +12,7 @@ import {prepareCrypto,storage} from './platform';
 export {AccountPanel} from './AccountPanel';
 export type {AccountKit} from './AccountPanel';
 export {accountErrorText} from './logic';
+export {recordRemote} from './remote';
 export type {AccountUser} from './logic';
 export type {AccountConfig} from './config';
 
@@ -26,8 +27,9 @@ export type Account={
   sendCode:(email:string)=>Promise<void>;
   confirmCode:(email:string,code:string)=>Promise<void>;
   signOut:()=>Promise<void>;
-  deleteAccount:()=>Promise<void>;
-  /** Para sincronizar dados no futuro. null quando desligado. */
+  /** onDeleted roda depois da exclusão no servidor e antes de sair. */
+  deleteAccount:(onDeleted?:()=>Promise<void>)=>Promise<void>;
+  /** Para gravar registros com recordRemote. null quando desligado. */
   client:SupabaseClient|null;
 };
 const off=async():Promise<never>=>{throw new Error('Login não configurado');};
@@ -87,9 +89,10 @@ export function AccountProvider({scheme,config=accountConfig,children}:{scheme:s
       confirmCode:async(email,code)=>{const {error}=await client.auth.verifyOtp({email:normalizeEmail(email),token:normalizeCode(code),type:'email'});if(error)throw error;},
       // Só neste aparelho: a conta continua aberta nos outros.
       signOut:async()=>{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;},
-      deleteAccount:async()=>{
+      deleteAccount:async onDeleted=>{
         const {error}=await client.rpc('delete_my_account');
         if(error)throw error;
+        await onDeleted?.();
         await client.auth.signOut({scope:'local'});
       },
     };

@@ -57,7 +57,7 @@ export function Welcome(){
     <Txt v="title">{solo?'Como você se chama?':'Quem vai montar os treinos?'}</Txt>
     <Field label={solo?'Seu nome':'Seu nome ou o da academia'} value={name} onChangeText={setName} maxLength={80} autoFocus={!name} autoCapitalize="words" returnKeyType="done"/>
     {solo&&<View style={{gap:12}}><Txt v="strong">Qual é seu objetivo? (opcional)</Txt><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{GOALS.map(g=><Pill key={g} label={g} on={goal===g} onPress={()=>setGoal(goal===g?'':g)}/>)}</View></View>}
-    <Txt muted>Não precisa de conta nem de internet. Os dados ficam neste aparelho.</Txt>
+    <Txt muted>O app funciona sem internet.</Txt>
   </Page>;
   if(step==='coach')return <Page onBack={goBack} footer={<><Button title="Cadastrar primeiro aluno" icon="person-add" disabled={busy} onPress={()=>void finishCoach(true)}/><Button title="Ver o app antes" kind="secondary" disabled={busy} onPress={()=>void finishCoach(false)}/></>}>
     <Txt v="title">Do cadastro ao treino em três passos</Txt>

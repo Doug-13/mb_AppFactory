@@ -1,0 +1,7 @@
+import type {Student} from './index';
+export type Profile={mode:'solo'|'coach'|null;ownerName:string;soloId:string|null};
+export type Data=Profile&{students:Student[]};
+export function toRecords(data:Data):Map<string,unknown>;
+/** orphans: treinos e medidas cujo aluno ainda não chegou. */
+export function fromRecords(records:Map<string,unknown>):{data:Data;orphans:Record<string,unknown>};
+export function combine(base:Data,extra:Data):{data:Data;moved:{from:string;to:string}|null};

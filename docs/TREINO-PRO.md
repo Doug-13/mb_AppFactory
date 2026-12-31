@@ -2,7 +2,7 @@
 
 ![Telas do Treino Pro com dados de exemplo](imagens/treino-pro.png)
 
-Substitui a ficha de papel da academia. Funciona sem conta, sem servidor e sem internet.
+Substitui a ficha de papel da academia. Funciona sem internet. O login guarda o histórico na conta e pode ser dispensado, com aviso de perda (veja [CONTA.md](CONTA.md)).
 
 ## Dois modos no mesmo app
 - **Vou treinar**: o aluno monta os próprios treinos, usa o modelo A e B ou recebe o treino do professor.
@@ -49,13 +49,13 @@ No modo professor, só o aviso de descanso funciona. Avisos enviados de fora, co
 Ajustes tem Do aparelho, Claro e Escuro. A escolha fica salva no aparelho.
 
 ## Dados
-Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<id>`) e um para o treino em andamento (`treino-pro:v1:active:<id>`). Todo aluno, treino, sessão e medida tem identificador próprio, e a troca por código junta registros sem duplicar. É a base para uma futura sincronização.
+Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<id>`) e um para o treino em andamento (`treino-pro:v1:active:<id>`). Todo aluno, treino, sessão e medida tem identificador próprio, e a troca por código junta registros sem duplicar. Para quem entra com uma conta, as chaves começam com `treino-pro:v1@<conta>`, e há mais um registro com o controle da cópia (`:sync`).
 
 ## Caminho para o sistema de gestão de academia
 Não faz parte desta versão. Exige servidor, contas com papéis (academia, professor, aluno), sincronização, consentimento e regras de LGPD para dados de saúde. Só depois entram matrículas, mensalidades, presença e agenda.
 
 ## Falta antes de publicar
-Teste em aparelho Android real, cópia de segurança, anúncios, política de privacidade e identificador definitivo.
+Teste em aparelho Android real, anúncios, política de privacidade e identificador definitivo.
 
 ## Roteiro de aceitação
 1. Professor: cadastrar aluno, registrar medidas, usar o modelo A e B, editar um exercício e enviar.

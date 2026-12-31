@@ -42,6 +42,14 @@
       ],
       "react-native-health-connect",
       [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Tire uma foto para postar com os dados do treino.",
+          "photosPermission": "Escolha uma foto para postar com os dados do treino.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {

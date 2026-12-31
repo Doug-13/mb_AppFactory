@@ -7,7 +7,7 @@ import {Button,Card,Chips,Field,IconButton,Page,Txt,errorText,useDialog} from '.
 import {useLeaveGuard,useNav} from '../nav';
 import {useStore} from '../store';
 import {useTheme} from '../theme';
-import {clock,kcalText,relativeDay} from '../format';
+import {clock,duration,kcalText,kmText,relativeDay} from '../format';
 import {SportIcon} from './Activities';
 
 const DAY_MINUTES=1440;
@@ -24,8 +24,8 @@ function readDate(text:string){
 const quiet=(text:string,max:number)=>{try{return parseNumber(text,max)??0;}catch{return 0;}};
 const field=(n:number)=>formatNumber(n).replace(/\./g,'');
 
-export function ActivityForm({id}:{id?:string}){
-  const {student,updateStudent}=useStore();const {back,leave}=useNav();const show=useDialog();const t=useTheme();
+export function ActivityForm({id,saved}:{id?:string;saved?:boolean}){
+  const {index,student,updateStudent}=useStore();const {back,leave,push,replace}=useNav();const show=useDialog();const t=useTheme();
   const old=student&&id?activitiesOf(student).find(a=>a.id===id):undefined;
   const ago=old?[0,1,2,3,4,5,6].find(n=>sameDay(noon(n),old.at)):0;
   const [kind,setKind]=useState(old?.kind??'');const [name,setName]=useState(old?.name??'');const [day,setDay]=useState(ago===undefined?'outra':String(ago));
@@ -51,7 +51,7 @@ export function ActivityForm({id}:{id?:string}){
     setErrors(bad);if(Object.keys(bad).length||busy)return;
     setBusy(true);
     const item:Activity={id:old?.id??newId(),kind,...(kind==='outra'?{name:name.trim()}:{}),at,seconds,km:distance||null,level:Number(level),note:note.trim()};
-    try{await updateStudent(s=>({...s,activities:[...activitiesOf(s).filter(a=>a.id!==item.id),item]}));leave();}catch(e){show({title:'Não foi possível salvar',text:errorText(e)});setBusy(false);}
+    try{await updateStudent(s=>({...s,activities:[...activitiesOf(s).filter(a=>a.id!==item.id),item]}));if(old||index.mode!=='solo')leave();else replace({name:'activity',id:item.id,saved:true});}catch(e){show({title:'Não foi possível salvar',text:errorText(e)});setBusy(false);}
   }
   const remove=()=>show({title:'Excluir esta atividade?',text:'Ela sai do histórico e do relatório do ano.',confirm:'Excluir atividade',danger:true,onConfirm:()=>{updateStudent(s=>({...s,activities:activitiesOf(s).filter(a=>a.id!==id)})).then(leave).catch(e=>show({title:'Não foi possível excluir',text:errorText(e)}));}});
   if(!type)return <Page title="Lançar atividade" onBack={back}>
@@ -59,6 +59,10 @@ export function ActivityForm({id}:{id?:string}){
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>{KINDS.map(k=><Pressable key={k.id} accessibilityRole="button" accessibilityLabel={k.label} onPress={()=>pick(k.id)} style={({pressed})=>({flexGrow:1,flexBasis:'30%',maxWidth:'32%',minHeight:96,paddingVertical:12,paddingHorizontal:6,borderRadius:16,backgroundColor:t.surface,alignItems:'center',justifyContent:'center',gap:6,opacity:pressed?.6:1})}>
       <SportIcon icon={k.icon} size={32} plain/><Txt v="small" style={{textAlign:'center',fontWeight:'600'}}>{k.label}</Txt>
     </Pressable>)}</View>
+  </Page>;
+  if(old&&saved)return <Page onBack={back} backIcon="close" footer={<Button title="Voltar" kind="secondary" onPress={back}/>}>
+    <View style={{flexDirection:'row',alignItems:'center',gap:16}}><SportIcon icon={type.icon} size={72}/><View style={{flex:1}}><Txt v="title">Atividade salva</Txt><Txt muted>{[activityName(old),duration(old.seconds),old.km?kmText(old.km):''].filter(Boolean).join(' · ')}</Txt></View></View>
+    <Button title="Postar atividade" icon="camera-outline" onPress={()=>push({name:'post',source:{activity:old.id}})}/>
   </Page>;
   return <Page title={old?'Editar atividade':'Lançar atividade'} onBack={back} right={old?<IconButton name="trash-outline" label="Excluir atividade" onPress={remove}/>:undefined} footer={<Button title="Salvar atividade" disabled={busy} onPress={()=>void save()}/>}>
     <View style={{flexDirection:'row',alignItems:'center',gap:14}}><SportIcon icon={type.icon} size={64}/><Txt v="title" style={{flex:1}}>{type.label==='Outra'?'Outra atividade':activityName({kind})}</Txt><Pressable accessibilityRole="button" onPress={()=>setKind('')} style={({pressed})=>({minHeight:48,justifyContent:'center',paddingHorizontal:8,opacity:pressed?.5:1})}><Txt v="small" style={{fontWeight:'700'}}>Trocar</Txt></Pressable></View>
@@ -77,5 +81,6 @@ export function ActivityForm({id}:{id?:string}){
       <Txt v="small" muted>{weight?`Conta feita com ${formatNumber(weight)} kg e a intensidade média da atividade. O gasto real varia de pessoa para pessoa.`:'Registre seu peso em Medidas para ver a estimativa.'}</Txt>
     </Card>
     <Field label="Observação" value={note} maxLength={300} multiline placeholder="Opcional" onChangeText={setNote}/>
+    {old&&index.mode==='solo'&&now===start&&<Button title="Postar atividade" kind="secondary" icon="camera-outline" onPress={()=>push({name:'post',source:{activity:old.id}})}/>}
   </Page>;
 }

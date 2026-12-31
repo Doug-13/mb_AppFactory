@@ -17,13 +17,13 @@ const rowLine=(r:Report['rows'][number])=>[plural(r.days,'dia','dias'),r.km?kmTe
 const message=(r:Report)=>[`Meu ${r.year} no Treino Pro`,'',`${plural(r.days,'dia ativo','dias ativos')}, ${duration(r.seconds)} em movimento.`,...(r.km?[`Distância total: ${kmText(r.km)}.`]:[]),...(r.steps?[`${formatNumber(r.steps.total)} passos, média de ${formatNumber(r.steps.average)} por dia.`]:[]),...(r.kcal?[`Cerca de ${kcalText(r.kcal)}, em estimativa.`]:[]),'',...r.rows.map(x=>`${x.name}: ${rowLine(x)}`)].join('\n');
 
 export function YearReport(){
-  const {student}=useStore();const {back}=useNav();const t=useTheme();const [send,setSend]=useState(false);
+  const {index,student}=useStore();const {back,push}=useNav();const t=useTheme();const [send,setSend]=useState(false);
   const years=student?reportYears(student):[];const [picked,setPicked]=useState<number|null>(null);
   if(!student)return null;
   const r=yearReport(student,picked??years[0]!);
   const most=Math.max(...r.months),best=r.months.indexOf(most);
   const facts=[{label:'Em movimento',value:duration(r.seconds)},...(r.km?[{label:'Distância total',value:kmText(r.km)}]:[]),...(r.longestRun?[{label:'Maior corrida',value:kmText(r.longestRun)}]:[]),...(r.kcal?[{label:'Calorias (estimativa)',value:kcalText(r.kcal)}]:[]),...(r.steps?[{label:'Passos',value:formatNumber(r.steps.total)},{label:'Média de passos por dia',value:formatNumber(r.steps.average)}]:[]),...(r.lifted?[{label:'Peso levantado',value:r.lifted>=10000?formatNumber(Math.round(r.lifted/100)/10)+' t':formatNumber(Math.round(r.lifted))+' kg'}]:[])];
-  return <Page title="Relatório do ano" onBack={back} footer={r.days||r.steps?<Button title="Compartilhar" icon="share-social-outline" onPress={()=>setSend(true)}/>:undefined}>
+  return <Page title="Relatório do ano" onBack={back} footer={r.days||r.steps?index.mode==='solo'?<View style={{flexDirection:'row',gap:10}}><View style={{flex:1}}><Button title="Só texto" kind="secondary" icon="share-social-outline" onPress={()=>setSend(true)}/></View><View style={{flex:1}}><Button title="Imagem" icon="camera-outline" onPress={()=>push({name:'post',source:{year:r.year}})}/></View></View>:<Button title="Compartilhar" icon="share-social-outline" onPress={()=>setSend(true)}/>:undefined}>
     {years.length>1&&<Chips items={years.map(y=>({id:String(y),label:String(y)}))} value={String(r.year)} onChange={y=>setPicked(Number(y))}/>}
     {!r.days&&!r.steps?<Empty icon="calendar-outline" title={`Nada registrado em ${r.year}`} text="Os treinos concluídos e as atividades lançadas aparecem aqui."/>:<>
       <View accessible accessibilityLabel={`${plural(r.days,'dia ativo','dias ativos')} em ${r.year}`} style={{backgroundColor:BRAND.ink,borderRadius:24,padding:22,gap:2,overflow:'hidden'}}>

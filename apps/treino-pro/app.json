@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Treino Pro",
+    "slug": "treino-pro",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.douglasmello.appfactory.treinopro",
+      "versionCode": 1,
+      "permissions": ["android.permission.VIBRATE"],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#15181D"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.douglasmello.appfactory.treinopro",
+      "buildNumber": "1",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive-icon.png",
+          "imageWidth": 220,
+          "backgroundColor": "#15181D"
+        }
+      ]
+    ]
+  }
+}

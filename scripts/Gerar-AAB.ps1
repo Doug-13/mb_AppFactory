@@ -1,4 +1,4 @@
-param([ValidateSet('orcamento-pro')][string]$App = 'orcamento-pro', [switch]$Confirmar)
+param([ValidateSet('orcamento-pro','treino-pro')][string]$App = 'orcamento-pro', [switch]$Confirmar)
 $ErrorActionPreference = 'Stop'
 if (-not $Confirmar) { throw 'AAB apenas apos validar o app em Android real e configurar identificador definitivo, icones, privacidade e monetizacao. Execute com -Confirmar para prosseguir.' }
 Set-Location (Join-Path $PSScriptRoot "..\apps\$App")

@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado
+- Novo app Treino Pro: alunos, medidas, treinos A a G em sequência, treino em andamento com descanso, histórico, gráficos e troca de dados entre professor e aluno por código.
+- Novo pacote packages/training com as regras do Treino Pro e testes.
+- packages/database: função removeKey.
+
 ## 0.1.0 — 2026-12-31
 - Monorepo Expo SDK 54 com dez projetos e quatro bibliotecas compartilhadas.
 - MVP Orçamento Pro: edição e histórico, validação de itens, desconto, status, SQLite, empresa, PDF e compartilhamento.

@@ -1,5 +1,5 @@
 param(
- [ValidateSet('orcamento-pro','pdf-pocket','image-tools','minha-rotina','focus-time','estuda-facil','construcalc','compra-inteligente','minhas-horas','worship-pads')]
+ [ValidateSet('orcamento-pro','pdf-pocket','image-tools','minha-rotina','focus-time','estuda-facil','construcalc','compra-inteligente','minhas-horas','worship-pads','treino-pro')]
  [string]$App = 'orcamento-pro',
  [switch]$LimparCache
 )

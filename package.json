@@ -17,7 +17,8 @@
     "android": "npm run android -w @appfactory/orcamento-pro"
   },
   "devDependencies": {
-    "typescript": "~5.9.2",
-    "@types/react": "~19.1.0"
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
   }
 }

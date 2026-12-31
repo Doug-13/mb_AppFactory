@@ -65,8 +65,8 @@ Ajustes tem Do aparelho, Claro e Escuro. A escolha fica salva no aparelho.
 ## Dados
 Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<id>`) e um para o treino em andamento (`treino-pro:v1:active:<id>`). Todo aluno, treino, sessão e medida tem identificador próprio, e a troca por código junta registros sem duplicar. Para quem entra com uma conta, as chaves começam com `treino-pro:v1@<conta>`, e há mais um registro com o controle da cópia (`:sync`).
 
-## Caminho para o sistema de gestão de academia
-Não faz parte desta versão. Exige servidor, contas com papéis (academia, professor, aluno), sincronização, consentimento e regras de LGPD para dados de saúde. Só depois entram matrículas, mensalidades, presença e agenda.
+## Academias
+Cadastro de academias, equipe e vínculo opcional do aluno estão em [ACADEMIAS.md](ACADEMIAS.md). Matrículas, mensalidades, presença e agenda ficam para depois.
 
 ## Falta antes de publicar
 Teste em aparelho Android real, anúncios, política de privacidade e identificador definitivo.

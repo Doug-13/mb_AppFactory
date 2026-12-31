@@ -25,6 +25,8 @@ import {Reminders} from './src/screens/Reminders';
 import {TipsPage} from './src/screens/Tips';
 import {ActivityForm} from './src/screens/ActivityForm';
 import {YearReport} from './src/screens/YearReport';
+import {StepsPage} from './src/screens/Steps';
+import {StepsProvider} from './src/steps';
 
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
 
@@ -49,6 +51,7 @@ function Main(){
     if(route?.name==='measure')return <MeasureForm/>;
     if(route?.name==='activity')return <ActivityForm id={route.id}/>;
     if(route?.name==='year')return <YearReport/>;
+    if(route?.name==='steps')return <StepsPage/>;
     if(route?.name==='student'||index.mode==='solo')return <StudentArea tab={tab} setTab={setTab}/>;
   }
   return <Roster/>;
@@ -56,5 +59,5 @@ function Main(){
 export default function App(){
   const [ready,error]=useFonts({BarlowCondensed_600SemiBold,BarlowCondensed_700Bold});
   if(!ready&&!error)return null;
-  return <SafeAreaProvider><AppearanceProvider><StoreProvider><RemindersProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></RemindersProvider></StoreProvider></AppearanceProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AppearanceProvider><StoreProvider><RemindersProvider><StepsProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StepsProvider></RemindersProvider></StoreProvider></AppearanceProvider></SafeAreaProvider>;
 }

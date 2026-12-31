@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import {Button,Card,Field,Page,Txt,errorText,useDialog} from '../ui';
 import {useNav} from '../nav';
 import {useStore} from '../store';
-import {AppearanceCard,RemindersCard} from './Preferences';
+import {AppearanceCard,RemindersCard,StepsCard} from './Preferences';
 
 export function Settings(){
   const {index,setMode}=useStore();const {back,reset}=useNav();const show=useDialog();const [name,setName]=useState(index.ownerName);
@@ -11,6 +11,7 @@ export function Settings(){
   return <Page title="Ajustes" onBack={back}>
     <AppearanceCard/>
     <RemindersCard/>
+    {!coach&&<StepsCard/>}
     {coach&&<Card><Field label="Nome do professor ou da academia" value={name} maxLength={80} onChangeText={setName}/><Button title="Salvar nome" kind="secondary" disabled={!name.trim()||name.trim()===index.ownerName} onPress={()=>void change('coach',name,back)}/></Card>}
     <Card><Txt v="heading">{coach?'Usar só para o meu treino':'Usar como professor ou academia'}</Txt>
       <Txt muted>{coach?'A lista de alunos fica guardada e volta quando você trocar de novo.':'Você passa a ter uma lista de alunos neste aparelho. Seu treino continua nela.'}</Txt>

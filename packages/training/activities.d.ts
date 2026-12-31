@@ -1,7 +1,8 @@
+import type {StepsSummary} from './steps';
 import type {Activity,Measure,Session,Student} from './index';
 export type ActivityKind={id:string;label:string;icon:string;km?:boolean;speed?:[number,number][];max?:number;levels:[string,number][]};
 export type ReportRow={id:string;name:string;icon:string;days:number;seconds:number;km:number};
-export type YearReport={year:number;days:number;sessions:number;activities:number;seconds:number;km:number;/** null sem peso registrado. */kcal:number|null;lifted:number;longestRun:number;/** Dias ativos em cada mês. */months:number[];rows:ReportRow[]};
+export type YearReport={year:number;days:number;sessions:number;activities:number;seconds:number;km:number;/** null sem peso registrado. */kcal:number|null;lifted:number;longestRun:number;steps:StepsSummary|null;/** Dias ativos em cada mês. */months:number[];rows:ReportRow[]};
 export const KINDS:ActivityKind[];
 export function kindOf(id:string):ActivityKind;
 export function activitiesOf(s:Pick<Student,'activities'>):Activity[];

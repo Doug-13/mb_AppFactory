@@ -40,7 +40,13 @@ Os exercícios da lista têm desenho próprio, com o músculo principal em verme
 - **Calorias:** MET x peso x horas, com os valores do [2024 Adult Compendium of Physical Activities](https://pacompendium.com). Em corrida, caminhada, bicicleta e esteira com distância, a velocidade define o MET. Sem peso registrado, não há estimativa. Na musculação, cada série conta no máximo 4 minutos. Aparece sempre como estimativa.
 - **Relatório do ano:** dias ativos, tempo, distância, calorias, peso levantado, dias por mês e total por atividade. É calculado na hora a partir do histórico e pode ser compartilhado em texto.
 - **Código:** regras em `packages/training/activities.js`.
-- **Passos (próxima etapa):** pelo Health Connect, do Android. O Google Fit não aceita apps novos. No Android 14 ou mais recente, o próprio aparelho conta os passos. A Play Store exige declaração de uso dos dados e política de privacidade, e proíbe usar dados de saúde para anúncios.
+
+## Passos
+- **De onde vêm:** Health Connect, do Android, em `packages/steps`. O Google Fit não aceita apps novos. A partir do Android 14 atualizado, o próprio aparelho conta. Nos demais, um app como o Google Fit precisa enviar os passos ao Health Connect.
+- **O que lê:** só o total de cada dia, ao abrir o app ou voltar a ele. Na primeira vez, até 30 dias para trás. Fica o maior total de cada dia.
+- **Quem liga:** o aluno, em Hoje ou em Ajustes, neste aparelho. Não existe no modo professor e não vai no código enviado a ele.
+- **Calorias:** os passos não entram na conta, para não somar duas vezes uma corrida ou a esteira.
+- **Falta antes de publicar:** declarar o uso de Passos no Play Console, que pode levar alguns dias para aprovar, e mostrar a política de privacidade quando a pessoa tocar nela na tela de permissão do Health Connect. Hoje esse toque só abre o app. Dados de saúde não podem ser usados para anúncios.
 
 ## Dicas
 Conteúdo só informativo, em `packages/training/tips.js`: dicas de treino, alimentação e descanso, e números sobre atividade física e saúde. Cada item cita e abre a fonte; os textos ficam no app e funcionam sem internet. O aluno tem uma aba e a dica do dia em Hoje; o professor abre pela lista de alunos. Um profissional deve revisar os textos antes da publicação, e os números precisam de atualização quando saírem novas edições das fontes.

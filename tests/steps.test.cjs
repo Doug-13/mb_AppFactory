@@ -1,0 +1,12 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const S=require('../packages/training/steps');
+const A=require('../packages/training/activities');
+const T=require('../packages/training');
+test('fica o maior total do dia e nada muda sem novidade',()=>{const old={'2026-12-30':5000};assert.equal(S.mergeSteps(old,{'2026-12-30':4000,'2026-12-31':0}),old);assert.deepEqual(S.mergeSteps(old,{'2026-12-30':6000.4,'2026-12-31':10}),{'2026-12-30':6000,'2026-12-31':10});assert.deepEqual(old,{'2026-12-30':5000});});
+test('ignora dias e valores inválidos',()=>assert.deepEqual(S.mergeSteps(undefined,{x:5,'2026-01-01':NaN,'2026-01-02':-3,'2026-01-03':7}),{'2026-01-03':7}));
+test('ordem de dois aparelhos não muda o resultado',()=>{const a={'2026-01-01':5,'2026-01-02':9},b={'2026-01-01':8};assert.deepEqual(S.mergeSteps(a,b),{...S.mergeSteps(b,a)});});
+test('últimos dias terminam hoje e atravessam o ano',()=>{const now=new Date(2027,0,2,0,5).getTime(),d=S.recentSteps({'2026-12-31':100,'2027-01-02':3},7,now);assert.equal(d.length,7);assert.equal(d[6].count,3);assert.equal(d[4].count,100);assert.equal(S.dayId(d[0].at),'2026-12-27');});
+test('dia vai e volta',()=>assert.equal(S.dayId(S.dayTime('2026-03-05')),'2026-03-05'));
+test('relatório soma só os passos do ano',()=>{const s=T.emptyStudent('Ana');s.steps={'2025-12-31':999,'2026-01-01':1000,'2026-01-02':3000};const r=A.yearReport(s,2026);assert.deepEqual(r.steps,{total:4000,days:2,average:2000,best:{day:'2026-01-02',count:3000}});assert.equal(r.days,0);assert.deepEqual(A.reportYears(s,new Date(2026,5,1).getTime()),[2026,2025]);delete s.steps;assert.equal(A.yearReport(s,2026).steps,null);});
+test('passos não vão no código do professor',()=>{const s=T.emptyStudent('Ana');s.steps={'2026-01-01':12345};s.measures=[{id:'m',at:1,values:{weight:70}}];assert.equal(JSON.stringify(T.decodeCode(T.encodeProgress(s))).includes('12345'),false);});

@@ -5,7 +5,7 @@ import {Button,Card,Field,Page,Txt,errorText,useDialog} from '../ui';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {useTheme} from '../theme';
-import {AppearanceCard,RemindersCard} from './Preferences';
+import {AppearanceCard,RemindersCard,StepsCard} from './Preferences';
 
 const accountKit:AccountKit={
   Text:({children,muted,strong,error})=>{const t=useTheme();return <Txt v={strong?'strong':'body'} muted={muted} color={error?t.danger:undefined}>{children}</Txt>;},
@@ -21,6 +21,7 @@ export function Settings(){
   return <Page title="Ajustes" onBack={back}>
     <AppearanceCard/>
     <RemindersCard/>
+    {!coach&&<StepsCard/>}
     {coach&&<Card><Field label="Nome do professor ou da academia" value={name} maxLength={80} onChangeText={setName}/><Button title="Salvar nome" kind="secondary" disabled={!name.trim()||name.trim()===index.ownerName} onPress={()=>void change('coach',name,back)}/></Card>}
     <Card><Txt v="heading">{coach?'Usar só para o meu treino':'Usar como professor ou academia'}</Txt>
       <Txt muted>{coach?'A lista de alunos fica guardada e volta quando você trocar de novo.':'Você passa a ter uma lista de alunos neste aparelho. Seu treino continua nela.'}</Txt>

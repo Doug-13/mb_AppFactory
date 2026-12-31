@@ -1,4 +1,5 @@
 'use strict';
+const {stepsSummary}=require('./steps');
 /**
  * Atividades fora da ficha, gasto calórico estimado e relatório do ano.
  * MET (intensidade): 2024 Adult Compendium of Physical Activities, https://pacompendium.com
@@ -78,7 +79,7 @@ const sessionKm=s=>s.entries.reduce((n,e)=>n+e.sets.reduce((m,x)=>m+(x.km??0),0)
 const dayKey=at=>{const d=new Date(at);return d.getMonth()*100+d.getDate();};
 const yearOf=at=>new Date(at).getFullYear();
 /** Anos com registro, do mais novo para o mais antigo. O ano atual sempre aparece. */
-function reportYears(student,now=Date.now()){return [...new Set([yearOf(now),...student.sessions.map(s=>yearOf(s.finishedAt)),...activitiesOf(student).map(a=>yearOf(a.at))])].sort((a,b)=>b-a);}
+function reportYears(student,now=Date.now()){return [...new Set([yearOf(now),...student.sessions.map(s=>yearOf(s.finishedAt)),...activitiesOf(student).map(a=>yearOf(a.at)),...Object.keys(student.steps??{}).map(k=>Number(k.slice(0,4)))])].sort((a,b)=>b-a);}
 function yearReport(student,year){
   const sessions=student.sessions.filter(s=>yearOf(s.finishedAt)===year),activities=activitiesOf(student).filter(a=>yearOf(a.at)===year);
   const rows=new Map(),days=new Set(),months=Array.from({length:12},()=>new Set());
@@ -99,7 +100,7 @@ function yearReport(student,year){
     add(a.kind==='outra'?'outra:'+plain(activityName(a)):a.kind,activityName(a),kindOf(a.kind).icon,a.at,a.seconds,a.km??0);
     if(a.kind==='corrida')longestRun=Math.max(longestRun,a.km??0);
   }
-  return {year,days:days.size,sessions:sessions.length,activities:activities.length,seconds,km,kcal:known&&days.size?kcal:null,lifted,longestRun,months:months.map(m=>m.size),
+  return {year,days:days.size,sessions:sessions.length,activities:activities.length,seconds,km,kcal:known&&days.size?kcal:null,lifted,longestRun,steps:stepsSummary(student.steps,year+'-'),months:months.map(m=>m.size),
     rows:[...rows.values()].map(r=>({...r,days:r.days.size})).sort((a,b)=>b.days-a.days||b.seconds-a.seconds)};
 }
 module.exports={KINDS,kindOf,activitiesOf,activityName,activityMet,activityKcal,weightAt,speedOf,isCardio,hasDistance,sessionParts,sessionKcal,sessionKm,reportYears,yearReport};

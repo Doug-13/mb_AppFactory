@@ -11,6 +11,7 @@ import {StartPlan} from './StartPlan';
 import {TipOfDay} from './Tips';
 import {activitiesOf,activityName,kindOf} from '@appfactory/training/activities';
 import {SportIcon} from './Activities';
+import {StepsToday} from './Steps';
 import {BodyFigure,ExerciseFigure} from '../Figure';
 
 export function Today({goPlan,goTips}:{goPlan:()=>void;goTips:()=>void}){
@@ -19,7 +20,7 @@ export function Today({goPlan,goTips}:{goPlan:()=>void;goTips:()=>void}){
   if(!student)return null;
   const next=nextWorkoutIndex(student);
   const log=<Card label="Lançar atividade" onPress={()=>push({name:'activity'})} style={{flexDirection:'row',alignItems:'center',gap:14,padding:14}}><SportIcon icon="run"/><View style={{flex:1}}><Txt v="strong">Lançar atividade</Txt><Txt v="small" muted>Corrida, futebol, vôlei e outras fora da academia</Txt></View><Icon name="add"/></Card>;
-  if(next<0&&!active)return <><StartPlan onReady={goPlan}/>{log}</>;
+  if(next<0&&!active)return <><StartPlan onReady={goPlan}/>{log}{index.mode==='solo'&&<StepsToday/>}</>;
   const picked=chosen!==null&&student.workouts[chosen]?.exercises.length?chosen:next;
   const workout=student.workouts[picked];
   const letter=active?active.letter:letterOf(picked),plate=plateOf(letter);
@@ -54,6 +55,7 @@ export function Today({goPlan,goTips}:{goPlan:()=>void;goTips:()=>void}){
       {last&&<Txt v="small" muted>Último: treino {last.letter}, {relativeDay(last.finishedAt)}</Txt>}
     </Card>
     {log}
+    {index.mode==='solo'&&<StepsToday/>}
     {!active&&index.mode==='solo'&&reminders&&!reminders.asked&&student.sessions.length>0&&<Card><Txt v="heading">Quer um lembrete nos dias de treino?</Txt><Button title="Escolher os dias" icon="notifications-outline" onPress={()=>push({name:'reminders'})}/><Button title="Agora não" kind="secondary" onPress={()=>void change({}).catch(()=>{})}/></Card>}
     {!active&&index.mode==='solo'&&<TipOfDay onMore={goTips}/>}
     {!active&&others.length>0&&<View style={{gap:10}}><Txt v="heading">Fazer outro treino</Txt>

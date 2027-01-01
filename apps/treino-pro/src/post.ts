@@ -1,13 +1,13 @@
 import {countSets,formatNumber,newRecords,volume} from '@appfactory/training';
 import type {Activity,Session,Student} from '@appfactory/training';
-import {activityKcal,activityName,kindOf,sessionKcal,sessionKm,sessionParts,speedOf,weightAt,yearReport} from '@appfactory/training/activities';
+import {activityKcal,activityName,kindOf,sessionKcal,sessionKm,sessionSeconds,speedOf,weightAt,yearReport} from '@appfactory/training/activities';
 import {clock,duration,entryLine,fullDate,kcalText,kmText,plural} from './format';
 
 /** Um dado que a pessoa pode mostrar ou esconder. */
 export type PostStat={id:string;label:string;value:string;/** Já vem marcado. */on:boolean};
 export type Post={theme:{letter:string}|{icon:string}|{big:string};eyebrow:string;title:string;date:string;stats:PostStat[];/** Uma linha por exercício ou atividade. */lines:{name:string;detail:string}[];linesLabel:string;highlight:string};
 
-export const sessionMinutes=(s:Session)=>Math.max(1,Math.round(Math.max(s.finishedAt-s.startedAt,sessionParts(s).cardio*1000)/60000));
+export const sessionMinutes=(s:Session)=>Math.max(1,Math.round(sessionSeconds(s)/60));
 /** Peso e medidas do corpo nunca entram. Calorias saem do peso, por isso começam desmarcadas. */
 const stat=(id:string,label:string,value:string|null|false|0|'',on=true):PostStat[]=>value?[{id,label,value,on}]:[];
 const kcal=(n:number|null)=>stat('kcal','Calorias (estimativa)',!!n&&n>=1&&kcalText(n),false);

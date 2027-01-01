@@ -1,6 +1,8 @@
 # Changelog
 
 ## Não lançado
+- Postar treino: textos que se arrastam e mudam de tamanho, frases prontas e texto próprio, opção de remover os dados do treino e escurecido ajustável. Corrigido o corte reto do escurecido no Android.
+- Treino esquecido aberto por mais de 4 horas mostra a duração estimada pelas séries, e não as horas em aberto.
 - Treino Pro passa a se chamar **TrainingUp**, com o identificador `com.douglasmello.trainingup`. Os códigos entre professor e aluno começam com TRAININGUP1, e os antigos ainda são aceitos.
 - Novo pacote packages/account: conta única e opcional para todos os apps, com Google ou código por e-mail, pelo Supabase. No Treino Pro, o login é a entrada, com aviso para quem seguir sem conta (docs/CONTA.md).
 - Treino Pro: histórico salvo na conta e recuperado em outros aparelhos.

@@ -1,0 +1,11 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const P=require('../packages/post/place');
+const area={width:1000,height:2000},box={width:400,height:200};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} diferente de ${b}`);
+test('o texto não sai da imagem',()=>{const p=P.clampPlace({x:-1,y:5,scale:1},box,area),r=P.rectOf(p,box,area);near(r.left,0);near(r.top+r.height,2000);});
+test('ao crescer perto da borda, o texto volta para dentro',()=>{const p=P.clampPlace({x:.2,y:.5,scale:2},box,area),r=P.rectOf(p,box,area);near(r.left,0);near(r.width,800);});
+test('texto maior que a imagem ainda pode ser arrastado',()=>{const at=x=>P.clampPlace({x,y:.5,scale:2.5},{width:800,height:200},area).x;near(at(-9),0);near(at(9),1);near(at(.4),.4);});
+test('tamanho fica entre o mínimo e o máximo',()=>{assert.equal(P.clampPlace({x:.5,y:.5,scale:9},box,area).scale,P.MAX_SCALE);assert.equal(P.clampPlace({x:.5,y:.5,scale:0},box,area).scale,P.MIN_SCALE);});
+test('posição inicial: preso à esquerda e embaixo',()=>{const r=P.rectOf(P.cornerPlace(box,area,{left:72,bottom:300},.5),box,area);near(r.left,72);near(r.top+r.height,1700);});
+test('texto novo vai para longe dos que já existem',()=>{assert.equal(P.freeSpot([],[.3,.4,.5]),.3);assert.equal(P.freeSpot([.3],[.3,.4,.5]),.5);assert.equal(P.freeSpot([.3,.5],[.3,.4,.5]),.4);});

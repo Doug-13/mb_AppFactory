@@ -68,6 +68,9 @@ function sessionParts(s){
   const elapsed=(s.finishedAt-s.startedAt)/1000;
   return {cardio,strength:Math.min(Math.max(0,elapsed-cardio),sets*240)};
 }
+/** Duração que o app mostra. Um treino que ficou aberto mais de 4 horas foi esquecido: vale a estimativa pelas séries feitas. */
+const FORGOTTEN=4*3600;
+function sessionSeconds(s){const {cardio,strength}=sessionParts(s),elapsed=(s.finishedAt-s.startedAt)/1000;return elapsed>Math.max(FORGOTTEN,cardio*1.5)?cardio+strength:Math.max(elapsed,cardio);}
 function sessionKcal(s,kg){
   if(!kg)return null;
   let total=burn(3.5,kg,sessionParts(s).strength);
@@ -103,4 +106,4 @@ function yearReport(student,year){
   return {year,days:days.size,sessions:sessions.length,activities:activities.length,seconds,km,kcal:known&&days.size?kcal:null,lifted,longestRun,steps:stepsSummary(student.steps,year+'-'),months:months.map(m=>m.size),
     rows:[...rows.values()].map(r=>({...r,days:r.days.size})).sort((a,b)=>b.days-a.days||b.seconds-a.seconds)};
 }
-module.exports={KINDS,kindOf,activitiesOf,activityName,activityMet,activityKcal,weightAt,speedOf,isCardio,hasDistance,sessionParts,sessionKcal,sessionKm,reportYears,yearReport};
+module.exports={KINDS,kindOf,activitiesOf,activityName,activityMet,activityKcal,weightAt,speedOf,isCardio,hasDistance,sessionParts,sessionSeconds,sessionKcal,sessionKm,reportYears,yearReport};

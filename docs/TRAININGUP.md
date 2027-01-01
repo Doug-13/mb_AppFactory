@@ -51,9 +51,12 @@ Os exercícios da lista têm desenho próprio, com o músculo principal em verme
 ## Postar treino
 - Aparece ao concluir um treino, ao salvar uma atividade, no histórico e no relatório do ano. Só para o aluno, não no modo professor.
 - **Imagem:** foto da câmera ou da galeria, ou um cartaz com a cor do treino. Story (1080 x 1920) ou feed (1080 x 1350). No story, os dados ficam fora das faixas que o Instagram cobre.
-- **Dados:** a pessoa liga e desliga cada um. Calorias começam desligadas, porque são calculadas a partir do peso. Peso e medidas do corpo não são oferecidos.
+- **Posição:** os dados do treino e os textos são arrastados com um dedo e mudam de tamanho com dois dedos ou em Tamanho. Nenhum sai da imagem. O escurecido da foto acompanha os dados e pode ser suave, forte ou nenhum.
+- **Textos:** frases prontas, como "Tá pago" e "Bora!", ou um texto próprio, até 5 por imagem e em quatro aparências. As frases ficam em `PHRASES`, em `PostScreen.tsx`.
+- **Dados:** a pessoa liga e desliga cada um, ou remove todos de uma vez. Calorias começam desligadas, porque são calculadas a partir do peso. Peso e medidas do corpo não são oferecidos.
 - **Envio:** pelo menu do Android, para qualquer app instalado. A galeria abre pelo seletor do sistema, sem pedir acesso às fotos. No Android 8 e 9, a câmera dentro do app não abre, porque exigiria acesso ao armazenamento; a galeria funciona.
-- **Código:** `packages/post`, `src/post.ts` (dados), `src/Poster.tsx` (desenho) e `src/screens/PostScreen.tsx`.
+- **Duração:** um treino que ficou aberto mais de 4 horas foi esquecido. Nesse caso, a duração é estimada em até 4 minutos por série, mais o cardio, como no relatório do ano.
+- **Código:** `packages/post` (`Mover.tsx` é a área de arrastar e `place.js`, as contas de posição), `src/post.ts` (dados), `src/Poster.tsx` (desenho) e `src/screens/PostScreen.tsx`.
 
 ## Dicas
 Conteúdo só informativo, em `packages/training/tips.js`: dicas de treino, alimentação e descanso, e números sobre atividade física e saúde. Cada item cita e abre a fonte; os textos ficam no app e funcionam sem internet. O aluno tem uma aba e a dica do dia em Hoje; o professor abre pela lista de alunos. Um profissional deve revisar os textos antes da publicação, e os números precisam de atualização quando saírem novas edições das fontes.

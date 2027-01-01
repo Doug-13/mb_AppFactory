@@ -1,6 +1,6 @@
 'use strict';
 const {mergeSteps}=require('./steps');
-/** Divide os dados do Treino Pro em registros pequenos para a conta, e monta de volta. */
+/** Divide os dados do TrainingUp em registros pequenos para a conta, e monta de volta. */
 function toRecords({mode,ownerName,soloId,students}){
   const out=new Map();
   if(mode)out.set('perfil',{mode,ownerName,soloId});

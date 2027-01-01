@@ -36,7 +36,7 @@ function Content({onSkip}:{onSkip:()=>void}){
     <ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center',padding:24}}>
       <View style={{width:'100%',maxWidth:520,alignSelf:'center',gap:12}}>
         <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{marginBottom:16}}><LogoMark size={96}/></View>
-        <Txt v="title" style={{fontSize:44,lineHeight:46}}>Entre no Treino Pro</Txt>
+        <Txt v="title" style={{fontSize:44,lineHeight:46}}>Entre no TrainingUp</Txt>
         <Txt muted style={{fontSize:18,lineHeight:26}}>Seus treinos, medidas e evolução ficam salvos na sua conta e voltam se você trocar de celular.</Txt>
         <View style={{gap:12,marginTop:24}}>
           {!!error&&<View accessibilityLiveRegion="polite"><Txt color={t.danger}>{error}</Txt></View>}

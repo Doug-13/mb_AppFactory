@@ -1,4 +1,4 @@
-# Academias no Treino Pro
+# Academias no TrainingUp
 
 ![Painel da academia, autorização do aluno, vínculo e dados compartilhados](imagens/academias.png)
 

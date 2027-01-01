@@ -9,7 +9,7 @@ function normalizeGymCode(text){
 }
 const isGymCode=text=>new RegExp(`^${CODE}${CODE}$`).test(normalizeGymCode(text));
 const showGymCode=code=>code.slice(0,4)+'-'+code.slice(4);
-const inviteText=(name,code)=>`Vincule seu Treino Pro à academia ${name}.\n\nNo app, abra Ajustes, Academia, Entrar com código, e use este código:\n\n${showGymCode(code)}\n\nVocê escolhe o que compartilhar e pode sair quando quiser.`;
+const inviteText=(name,code)=>`Vincule seu TrainingUp à academia ${name}.\n\nNo app, abra Ajustes, Academia, Entrar com código, e use este código:\n\n${showGymCode(code)}\n\nVocê escolhe o que compartilhar e pode sair quando quiser.`;
 
 const MESSAGES={
   gym_code:'Não encontrei uma academia com este código. Confira com ela, porque o código pode ter mudado.',

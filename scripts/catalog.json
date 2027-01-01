@@ -9,5 +9,5 @@
  {"slug":"compra-inteligente","name":"Compra Inteligente","color":"#217B52","description":"Listas e planejamento de compras.","status":"base"},
  {"slug":"minhas-horas","name":"Minhas Horas","color":"#087C86","description":"Controle pessoal de jornada.","status":"base"},
  {"slug":"worship-pads","name":"Worship Pads","color":"#7359BA","description":"Pads ambientes e ferramentas de áudio.","status":"base"},
- {"slug":"treino-pro","name":"Treino Pro","color":"#B8FF2C","description":"Fichas de treino, medidas e evolução para alunos e professores.","status":"mvp"}
+ {"slug":"treino-pro","name":"TrainingUp","color":"#B8FF2C","description":"Fichas de treino, medidas e evolução para alunos e professores.","status":"mvp"}
 ]

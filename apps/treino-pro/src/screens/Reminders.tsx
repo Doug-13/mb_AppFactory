@@ -19,14 +19,14 @@ export function Reminders(){
   const toggle=(d:number)=>save({days:settings.days.includes(d)?settings.days.filter(x=>x!==d):[...settings.days,d].sort()});
   return <Page title="Lembretes" onBack={back}>
     {!supported&&<Txt muted>Os lembretes tocam no aplicativo instalado no celular. Aqui você pode ver como ficam as opções.</Txt>}
-    {supported&&permission==='denied'&&<Card><Txt v="heading">As notificações estão bloqueadas</Txt><Txt muted>Libere as notificações do Treino Pro nos ajustes do aparelho para receber os lembretes.</Txt><Button title="Abrir ajustes do aparelho" onPress={()=>void openSystemSettings().catch(()=>{})}/></Card>}
+    {supported&&permission==='denied'&&<Card><Txt v="heading">As notificações estão bloqueadas</Txt><Txt muted>Libere as notificações do TrainingUp nos ajustes do aparelho para receber os lembretes.</Txt><Button title="Abrir ajustes do aparelho" onPress={()=>void openSystemSettings().catch(()=>{})}/></Card>}
     {solo&&<Card><Txt v="heading">Dias de treino</Txt><Txt muted>Escolha os dias. O lembrete diz qual é o próximo treino e não toca se você já treinou.</Txt>
       <View style={{flexDirection:'row',justifyContent:'space-between'}}>{WEEKDAYS.map((w,d)=>{const on=settings.days.includes(d);return <DayButton key={d} letter={w} label={NAMES[d]!} on={on} onPress={()=>toggle(d)}/>;})}</View>
       <Stepper label="Horário" value={settings.time} min={0} max={1410} step={30} format={timeLabel} onChange={time=>save({time})}/>
     </Card>}
     {solo&&<Card><Txt v="heading">Refazer as medidas</Txt><Chips items={EVERY} value={String(settings.measures)} onChange={v=>save({measures:Number(v)})}/><Txt v="small" muted>{student?.measures.length?'Conta a partir da última medição, no mesmo horário.':'Começa a contar quando você registrar as primeiras medidas.'}</Txt></Card>}
     <Card><View style={{flexDirection:'row',alignItems:'center',gap:12}}><View style={{flex:1}}><Txt v="heading">Fim do descanso</Txt></View><Switch accessibilityLabel="Avisar o fim do descanso" value={restOn} onValueChange={rest=>save({rest})}/></View><Txt muted>Avisa mesmo com a tela apagada ou em outro app.</Txt>
-      {needsExactAlarm&&restOn&&<><Txt v="small" muted>Se o aviso chegar atrasado, permita alarmes exatos para o Treino Pro.</Txt><Button title="Permitir alarmes exatos" kind="secondary" onPress={()=>void openExactAlarmSettings().catch(()=>{})}/></>}
+      {needsExactAlarm&&restOn&&<><Txt v="small" muted>Se o aviso chegar atrasado, permita alarmes exatos para o TrainingUp.</Txt><Button title="Permitir alarmes exatos" kind="secondary" onPress={()=>void openExactAlarmSettings().catch(()=>{})}/></>}
     </Card>
     {!solo&&<Txt muted>Os lembretes de treino e de medidas ficam no celular de cada aluno.</Txt>}
   </Page>;

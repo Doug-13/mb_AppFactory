@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Treino Pro",
+    "name": "TrainingUp",
     "slug": "treino-pro",
     "scheme": "appfactory-treino-pro",
     "version": "1.0.0",
@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
     "android": {
-      "package": "com.douglasmello.appfactory.treinopro",
+      "package": "com.douglasmello.trainingup",
       "versionCode": 1,
       "permissions": ["android.permission.VIBRATE", "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.health.READ_STEPS"],
       "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW"],
@@ -19,7 +19,7 @@
       }
     },
     "ios": {
-      "bundleIdentifier": "com.douglasmello.appfactory.treinopro",
+      "bundleIdentifier": "com.douglasmello.trainingup",
       "buildNumber": "1",
       "supportsTablet": true
     },

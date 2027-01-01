@@ -1,13 +1,13 @@
 # AppFactory v0.1.0
 
-Monorepo de aplicativos React Native + Expo + TypeScript. Estrutura para onze produtos, com dois já funcionais: **Orçamento Pro** e **Treino Pro**.
+Monorepo de aplicativos React Native + Expo + TypeScript. Estrutura para onze produtos, com dois já funcionais: **Orçamento Pro** e **TrainingUp**.
 
 ## O que está disponível nesta versão
 
 - 11 projetos Expo com identificadores Android/iOS separados e configuração EAS.
 - Orçamento Pro: criar, editar, listar e excluir orçamentos; cliente por orçamento; itens, quantidades, preços e desconto; status; dados comerciais; armazenamento local SQLite; PDF e compartilhamento nativo.
-- Treino Pro: ficha de treino digital para o aluno sozinho ou para professor/academia com vários alunos. Veja docs/TREINO-PRO.md.
-- Cinco bibliotecas compartilhadas: training (regras do Treino Pro), core (cálculos, formatação e HTML), ui (componentes e tema), database (persistência JSON sobre SQLite), documents (PDF/compartilhamento).
+- TrainingUp: ficha de treino digital para o aluno sozinho ou para professor/academia com vários alunos. Veja docs/TRAININGUP.md.
+- Cinco bibliotecas compartilhadas: training (regras do TrainingUp), core (cálculos, formatação e HTML), ui (componentes e tema), database (persistência JSON sobre SQLite), documents (PDF/compartilhamento).
 - Os outros nove aplicativos são esqueletos executáveis de desenvolvimento, sem suas funcionalidades comerciais. Não devem ser publicados.
 - Não há servidor, login, publicidade, compras Premium, sincronização, catálogo independente de clientes/produtos, relatórios ou emissão de recibos nesta versão.
 

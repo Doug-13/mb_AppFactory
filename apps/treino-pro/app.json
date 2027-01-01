@@ -3,7 +3,7 @@
     "name": "Treino Pro",
     "slug": "treino-pro",
     "scheme": "appfactory-treino-pro",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -44,6 +44,12 @@
         }
       ],
       "react-native-health-connect",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-2953229202202425~5893264855"
+        }
+      ],
       [
         "expo-image-picker",
         {

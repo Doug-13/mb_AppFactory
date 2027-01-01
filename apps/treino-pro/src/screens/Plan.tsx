@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {View} from 'react-native';
 import {MAX_WORKOUTS,encodePlan,letterOf,newId} from '@appfactory/training';
 import {Button,Card,Plate,Txt,errorText,useDialog} from '../ui';
+import {AdBanner} from '../Ads';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {plural} from '../format';
@@ -26,6 +27,7 @@ export function Plan(){
     </Card>;})}
     {n<MAX_WORKOUTS&&<Button title={'Adicionar treino '+letterOf(n)} kind="secondary" icon="add" onPress={()=>void add()}/>}
     {coach?<Button title="Enviar para o celular do aluno" icon="paper-plane-outline" onPress={send}/>:<Button title="Receber do professor" kind="secondary" icon="download-outline" onPress={()=>setReceive(true)}/>}
+    {!coach&&<AdBanner/>}
     {message!==''&&<SendSheet title="Enviar treino" intro={`${student.name} recebe os treinos e as medidas. Suas observações particulares não são enviadas.`} message={message} onClose={()=>setMessage('')}/>}
     {receive&&<ReceiveSheet onClose={()=>setReceive(false)}/>}
   </>;

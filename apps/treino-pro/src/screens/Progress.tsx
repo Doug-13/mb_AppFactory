@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {View} from 'react-native';
 import {encodeProgress,formatNumber,loadHistory,trainedExercises,weeklyCounts} from '@appfactory/training';
 import {Button,Card,Chips,Empty,Icon,Plate,Txt,errorText,useDialog} from '../ui';
+import {AdCard} from '../Ads';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {useTheme} from '../theme';
@@ -34,7 +35,7 @@ export function Progress(){
     {sessions.length>0&&<Card><Txt v="heading">Treinos por semana</Txt><WeekBars weeks={weeklyCounts(sessions,8)}/></Card>}
     {log}{exchange}
     <Txt v="heading">Histórico</Txt>
-    {history.slice(0,limit).map(({s,a})=>a?<ActivityCard key={a.id} activity={a} measures={student.measures}/>:<Card key={s.id} label={`Ver treino ${s.letter}, ${relativeDay(s.finishedAt)}`} onPress={()=>push({name:'done',sessionId:s.id})} style={{flexDirection:'row',alignItems:'center',gap:14,padding:14}}><Plate letter={s.letter}/><View style={{flex:1}}><Txt v="strong" lines={1}>{s.workoutName}</Txt><Txt v="small" muted>{relativeDay(s.finishedAt)} · {plural(s.entries.length,'exercício','exercícios')}</Txt></View><Icon name="chevron-forward" color={t.muted}/></Card>)}
+    {history.slice(0,limit).map(({s,a},i)=><React.Fragment key={a?a.id:s.id}>{i===3&&!coach&&<AdCard place="historico" compact/>}{a?<ActivityCard activity={a} measures={student.measures}/>:<Card label={`Ver treino ${s.letter}, ${relativeDay(s.finishedAt)}`} onPress={()=>push({name:'done',sessionId:s.id})} style={{flexDirection:'row',alignItems:'center',gap:14,padding:14}}><Plate letter={s.letter}/><View style={{flex:1}}><Txt v="strong" lines={1}>{s.workoutName}</Txt><Txt v="small" muted>{relativeDay(s.finishedAt)} · {plural(s.entries.length,'exercício','exercícios')}</Txt></View><Icon name="chevron-forward" color={t.muted}/></Card>}</React.Fragment>)}
     {history.length>limit&&<Button title="Ver mais" kind="secondary" onPress={()=>setLimit(limit+20)}/>}
   </>;
 }

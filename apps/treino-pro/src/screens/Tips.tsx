@@ -3,6 +3,7 @@ import {Linking,Pressable,View} from 'react-native';
 import {SOURCES,STATS,TIPS,TOPICS,tipOfDay} from '@appfactory/training/tips';
 import type {TipTopic} from '@appfactory/training/tips';
 import {Card,Chips,Icon,Page,Txt,useDialog} from '../ui';
+import {AdCard} from '../Ads';
 import {useNav} from '../nav';
 import {display,useTheme} from '../theme';
 
@@ -28,7 +29,7 @@ export function Tips(){
     <Chips items={TOPICS} value={topic} onChange={setTopic}/>
     {topic==='numeros'
       ?STATS.map(s=><Card key={s.id}><Txt style={{fontFamily:display.bold,fontSize:52,lineHeight:54}}>{s.value}</Txt><Txt>{s.text}</Txt>{s.bars&&<Bars items={s.bars}/>}<Source id={s.source}/></Card>)
-      :TIPS.filter(x=>x.topic===topic).map(x=><Card key={x.id} style={{gap:8}}><Txt v="heading">{x.title}</Txt><Txt>{x.text}</Txt><Source id={x.source}/></Card>)}
+      :TIPS.filter(x=>x.topic===topic).map((x,i)=><React.Fragment key={x.id}>{i===2&&<AdCard place="dicas"/>}<Card style={{gap:8}}><Txt v="heading">{x.title}</Txt><Txt>{x.text}</Txt><Source id={x.source}/></Card></React.Fragment>)}
     <Txt v="small" muted>Conteúdo informativo para adultos saudáveis. Não substitui a orientação de médico, nutricionista ou profissional de educação física.</Txt>
   </>;
 }

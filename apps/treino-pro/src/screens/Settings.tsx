@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {AccountPanel,useAccount} from '@appfactory/account';
 import {Button,Card,Field,Page,Txt,errorText,useDialog} from '../ui';
+import {AdsSettings} from '../Ads';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {accountKit} from '../accountKit';
@@ -24,6 +25,7 @@ export function Settings(){
       <Button title={coach?'Trocar para aluno':'Trocar para professor'} kind="secondary" icon="swap-horizontal" onPress={()=>void change(coach?'solo':'coach',index.ownerName,reset)}/></Card>
     {account.enabled&&account.status!=='loading'&&<Card><Txt v="heading">Conta</Txt><AccountPanel kit={accountKit} intro="Entre para salvar seu histórico na conta. Sem ela, ele pode ser perdido se você trocar de celular ou desinstalar o app." dataNote={SYNC[sync]} deleteNote="Seu histórico sai da conta, mas continua neste aparelho. Seus vínculos com academias acabam, e as academias que você cadastrou são excluídas." signOutNote="Seu histórico fica guardado e volta quando você entrar de novo com esta conta." onDeleted={releaseAccount}/></Card>}
     <Card><Txt v="heading">Onde ficam os dados</Txt><Txt muted>{account.status==='signedIn'?'Cadastros, medidas e treinos ficam neste aparelho e na sua conta, onde só você tem acesso. Uma academia vinculada vê apenas o que você autorizar. O app funciona sem internet e envia as novidades quando ela volta.':'Cadastros, medidas e treinos ficam só neste aparelho e o app funciona sem internet. Se você desinstalar o app ou trocar de celular, pode perder tudo.'}</Txt></Card>
+    <AdsSettings/>
     <Txt v="small" muted>Os modelos de treino são sugestões. Antes de começar, converse com um profissional de educação física.</Txt>
   </Page>;
 }

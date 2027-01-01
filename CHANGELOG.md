@@ -12,6 +12,7 @@
 - Treino Pro: atividades fora da academia (corrida, futebol, vôlei e outras), distância nos aparelhos de cardio, calorias estimadas e relatório do ano.
 - Treino Pro: passos do celular pelo Health Connect, em Hoje e no relatório do ano. O Android mínimo passa a ser o 8.
 - Treino Pro: imagem para postar treinos, atividades e o ano, com ou sem foto, em formato de story ou feed.
+- Novo pacote packages/advertising: anúncios do AdMob, com consentimento e blocos reais só no build da loja. Treino Pro: nativos em Hoje, Dicas, Evolução e treino concluído, e banner em Treinos e no relatório do ano (docs/ANUNCIOS.md).
 - Novos pacotes packages/reminders, packages/appearance, packages/steps e packages/post, para usar em qualquer app.
 - Novo pacote packages/training com as regras do Treino Pro e testes.
 - packages/database: função removeKey.

@@ -76,7 +76,7 @@ Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<
 Cadastro de academias, equipe e vínculo opcional do aluno estão em [ACADEMIAS.md](ACADEMIAS.md). Matrículas, mensalidades, presença e agenda ficam para depois.
 
 ## Falta antes de publicar
-Teste em aparelho Android real, anúncios, política de privacidade e identificador definitivo.
+Nome definitivo, teste em aparelho Android real, política de privacidade e declaração do Health Connect. Anúncios: veja [ANUNCIOS.md](ANUNCIOS.md).
 
 ## Roteiro de aceitação
 1. Professor: cadastrar aluno, registrar medidas, usar o modelo A e B, editar um exercício e enviar.

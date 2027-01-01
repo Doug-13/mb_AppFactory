@@ -9,6 +9,7 @@ import {useStore} from '../store';
 import {useSteps} from '../steps';
 import {display,useTheme} from '../theme';
 import {WEEKDAYS,fullDate,plural} from '../format';
+import {PolicyLink} from '../Privacy';
 import {SportIcon} from './Activities';
 
 /** Sete dias, com hoje em destaque. */
@@ -62,5 +63,6 @@ export function StepsPage(){
     </>}
     {all&&<Button title="Apagar passos guardados" kind="secondary" icon="trash-outline" onPress={erase}/>}
     <Txt v="small" muted>Os passos não entram nas calorias, para não contar duas vezes uma corrida ou a esteira.{all?` ${plural(all.days,'dia guardado','dias guardados')}.`:''}</Txt>
+    <PolicyLink/>
   </Page>;
 }

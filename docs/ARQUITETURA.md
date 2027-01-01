@@ -10,6 +10,7 @@
 - scripts/catalog.json define os produtos. scripts/scaffold.cjs cria arquivos faltantes sem sobrescrever os existentes.
 - packages/appearance guarda a escolha de tema (do aparelho, claro ou escuro). Envolva o app em AppearanceProvider e leia useAppearance().scheme; exige expo-sqlite e expo-system-ui.
 - packages/reminders agenda lembretes no aparelho por grupo, com sync(grupo, lista). Exige expo-notifications e o plugin no app.json.
+- packages/advertising mostra anúncios do AdMob, nativos e banner, com consentimento. Veja ANUNCIOS.md.
 - package-lock.json é gerado e mantido na raiz.
 
 ## Decisões de v0.1
@@ -25,7 +26,7 @@
 - Nenhum áudio foi criado nesta fase.
 
 ## Evolução
-Criar pacotes quando houver necessidade real, não apenas pastas vazias: billing, advertising, localization, audio, calculations, backup, analytics, notifications, image-processing. Manter interfaces estáveis, regras de negócio testáveis, migrações explícitas e tratamento de erros.
+Criar pacotes quando houver necessidade real, não apenas pastas vazias: billing, localization, audio, calculations, backup, analytics, notifications, image-processing. Manter interfaces estáveis, regras de negócio testáveis, migrações explícitas e tratamento de erros.
 
 Para adicionar novo app, incluir uma entrada slug/name/color/description/status no catalog.json, executar node scripts/scaffold.cjs, instalar dependências e implementar App.tsx. Na versão inicial, atualizar também ValidateSet do script Iniciar-App.ps1 e incluir novas dependências quando necessário. Nunca publicar esqueletos.
 

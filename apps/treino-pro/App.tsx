@@ -6,6 +6,7 @@ import {useFonts} from 'expo-font';
 import {BarlowCondensed_600SemiBold} from '@expo-google-fonts/barlow-condensed/600SemiBold';
 import {BarlowCondensed_700Bold} from '@expo-google-fonts/barlow-condensed/700Bold';
 import {AccountProvider} from '@appfactory/account';
+import {AdsProvider} from '@appfactory/advertising';
 import {AppearanceProvider} from '@appfactory/appearance';
 import {DialogProvider,Page,Txt} from './src/ui';
 import {NavProvider,useNav} from './src/nav';
@@ -33,6 +34,7 @@ import {GymPanel} from './src/screens/GymPanel';
 import {GymStudent} from './src/screens/GymStudent';
 import {PostScreen} from './src/screens/PostScreen';
 import {StepsProvider} from './src/steps';
+import units from './ads.json';
 
 void SplashScreen.preventAutoHideAsync().catch(()=>{});
 
@@ -74,5 +76,5 @@ function Main(){
 export default function App(){
   const [ready,error]=useFonts({BarlowCondensed_600SemiBold,BarlowCondensed_700Bold});
   if(!ready&&!error)return null;
-  return <SafeAreaProvider><AppearanceProvider><AccountProvider scheme="appfactory-treino-pro"><StoreProvider><RemindersProvider><StepsProvider><NavProvider><DialogProvider><Main/></DialogProvider></NavProvider></StepsProvider></RemindersProvider></StoreProvider></AccountProvider></AppearanceProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AppearanceProvider><AccountProvider scheme="appfactory-treino-pro"><StoreProvider><RemindersProvider><StepsProvider><NavProvider><DialogProvider><AdsProvider units={units}><Main/></AdsProvider></DialogProvider></NavProvider></StepsProvider></RemindersProvider></StoreProvider></AccountProvider></AppearanceProvider></SafeAreaProvider>;
 }

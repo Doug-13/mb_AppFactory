@@ -4,6 +4,7 @@ import {formatNumber} from '@appfactory/training';
 import {reportYears,yearReport} from '@appfactory/training/activities';
 import type {YearReport as Report} from '@appfactory/training/activities';
 import {Button,Card,Chips,Empty,Page,Txt} from '../ui';
+import {AdBanner} from '../Ads';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {BRAND,display,useTheme} from '../theme';
@@ -47,6 +48,7 @@ export function YearReport(){
       </Card>
       <Card style={{gap:0,paddingVertical:6}}>{r.rows.map((x,i)=><View key={x.id} style={{flexDirection:'row',alignItems:'center',gap:14,paddingVertical:12,borderTopWidth:i?1:0,borderColor:t.border}}><SportIcon icon={x.icon}/><View style={{flex:1}}><Txt v="strong">{x.name}</Txt><Txt v="small" muted>{rowLine(x)}</Txt></View></View>)}</Card></>}
       <Txt v="small" muted>As calorias são uma estimativa pelo peso e pela intensidade média de cada atividade. O gasto real varia de pessoa para pessoa.</Txt>
+      {index.mode==='solo'&&<AdBanner/>}
     </>}
     {send&&<SendSheet title="Compartilhar relatório" intro="Este é o texto que será enviado." message={message(r)} onClose={()=>setSend(false)}/>}
   </Page>;

@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {BackHandler,Pressable,ScrollView,StatusBar,Text,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {applyPlan,newId,templateAB} from '@appfactory/training';
+import {authorize} from '@appfactory/training/consent';
 import type {PlanPayload,Workout} from '@appfactory/training';
 import {Button,Card,Field,Icon,Page,Plate,Stepper,Txt,errorText,useDialog} from '../ui';
 import type {IconName} from '../ui';
@@ -35,7 +36,9 @@ export function Welcome(){
     if(busy)return;setBusy(true);
     const workouts:Workout[]=start==='template'?templateAB():start==='blank'?[{id:newId(),name:'Treino A',exercises:[]}]:[];
     try{
-      await setMode('solo',name,s=>{const me={...s,goal:goal||s.goal,workouts};return start==='receive'&&received?{...applyPlan(me,received),goal:goal||received.goal}:me;});
+      await setMode('solo',name,s=>{const me={...s,goal:goal||s.goal,workouts};
+        // O código só chega aqui com medidas se a pessoa autorizou ao receber.
+        return start==='receive'&&received?{...applyPlan(received.measures.length?authorize(me,'self'):me,received),goal:goal||received.goal}:me;});
       if(start==='blank')push({name:'workout',index:0});
     }catch(e){show({title:'Não foi possível salvar',text:errorText(e)});setBusy(false);return;}
     // O treino já está salvo; se o lembrete falhar, dá para escolher de novo em Ajustes.

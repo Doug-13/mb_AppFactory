@@ -46,7 +46,7 @@ Os exercícios da lista têm desenho próprio, com o músculo principal em verme
 - **O que lê:** só o total de cada dia, ao abrir o app ou voltar a ele. Na primeira vez, até 30 dias para trás. Fica o maior total de cada dia.
 - **Quem liga:** o aluno, em Hoje ou em Ajustes, neste aparelho. Não existe no modo professor e não vai no código enviado a ele.
 - **Calorias:** os passos não entram na conta, para não somar duas vezes uma corrida ou a esteira.
-- **Falta antes de publicar:** declarar o uso de Passos no Play Console, que pode levar alguns dias para aprovar, e mostrar a política de privacidade quando a pessoa tocar nela na tela de permissão do Health Connect. Hoje esse toque só abre o app. Dados de saúde não podem ser usados para anúncios.
+- **Falta antes de publicar:** declarar o uso de Passos no Play Console, que pode levar alguns dias para aprovar. O toque na política, na permissão do Health Connect, abre a página dela (docs/PRIVACIDADE.md). Dados de saúde não podem ser usados para anúncios.
 
 ## Postar treino
 - Aparece ao concluir um treino, ao salvar uma atividade, no histórico e no relatório do ano. Só para o aluno, não no modo professor.
@@ -76,7 +76,7 @@ Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<
 Cadastro de academias, equipe e vínculo opcional do aluno estão em [ACADEMIAS.md](ACADEMIAS.md). Matrículas, mensalidades, presença e agenda ficam para depois.
 
 ## Falta antes de publicar
-Teste em aparelho Android real, anúncios, política de privacidade e identificador definitivo.
+Nome definitivo, teste em aparelho Android real, política de privacidade e declaração do Health Connect. Anúncios: veja [ANUNCIOS.md](ANUNCIOS.md).
 
 ## Roteiro de aceitação
 1. Professor: cadastrar aluno, registrar medidas, usar o modelo A e B, editar um exercício e enviar.

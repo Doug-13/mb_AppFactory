@@ -3,6 +3,7 @@ import {View} from 'react-native';
 import {countSets,formatNumber,newRecords,volume} from '@appfactory/training';
 import {sessionKcal,sessionKm,weightAt} from '@appfactory/training/activities';
 import {Button,Card,IconButton,Page,Plate,Txt,errorText,useDialog} from '../ui';
+import {AdCard} from '../Ads';
 import {useNav} from '../nav';
 import {useStore} from '../store';
 import {useTheme} from '../theme';
@@ -22,6 +23,7 @@ export function SessionDone({sessionId,fresh}:{sessionId:string;fresh:boolean}){
     <Card style={{flexDirection:'row',flexWrap:'wrap',gap:20}}>{facts.map(f=><View key={f.label} style={{flexGrow:1}}><Txt v="small" muted>{f.label}</Txt><Txt v="heading">{f.value}</Txt></View>)}</Card>
     {index.mode==='solo'&&<Button title="Postar treino" kind={fresh?'primary':'secondary'} icon="camera-outline" onPress={()=>push({name:'post',source:{session:s.id}})}/>}
     {records.length>0&&<Card><Txt v="heading">{records.length===1?'Nova maior carga':'Novas maiores cargas'}</Txt>{records.map(r=><View key={r.name} style={{flexDirection:'row',gap:12,alignItems:'baseline'}}><Txt style={{flex:1}}>{r.name}</Txt><Txt v="small" muted>{formatNumber(r.previous)} kg para</Txt><Txt v="number">{formatNumber(r.load)} kg</Txt></View>)}</Card>}
+    {fresh&&index.mode==='solo'&&<AdCard place="concluido"/>}
     <Card style={{gap:0,paddingVertical:6}}>{s.entries.map((e,i)=><View key={i} style={{paddingVertical:12,borderTopWidth:i?1:0,borderColor:t.border,gap:2}}><Txt v="strong">{e.name}</Txt><Txt v="small" muted>{entryLine(e)}</Txt></View>)}</Card>
   </Page>;
 }

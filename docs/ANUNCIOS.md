@@ -27,5 +27,5 @@ Nunca aparecem no treino em andamento, nos formulários, em Medidas, em Passos, 
 3. Um cartão próprio com `useNativeAd(lugar)`, `AdFrame`, `AdText`, `AdIcon` e `AdMedia`, como em `apps/treino-pro/src/Ads.tsx`. O selo "Anúncio" é obrigatório.
 4. `EXPO_PUBLIC_ADS=real` só no perfil `production`.
 
-A biblioteca fica na versão 16.5.0, porque a 17 exige React Native 0.86. Só há configuração para Android; no iOS, falta criar o app no AdMob e informar o `iosAppId`.
+A biblioteca fica na versão 16.3.4, que usa o SDK 25.0.0 do Google. A partir da 16.4.0, o SDK 25.4.0 exige um Kotlin mais novo que o do Expo 54 e traz uma [falha ao abrir o app](https://developers.google.com/admob/android/rel-notes), corrigida só na 25.6.0. A 17 exige React Native 0.86. Reveja isso ao atualizar o Expo. Só há configuração para Android; no iOS, falta criar o app no AdMob e informar o `iosAppId`.
 Para ver o desenho no navegador, exporte a web com `EXPO_PUBLIC_ADS=exemplo`.

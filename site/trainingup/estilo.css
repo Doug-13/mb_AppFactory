@@ -1,0 +1,32 @@
+@font-face{font-family:"Barlow Condensed";src:url("barlow-condensed-700.ttf");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--fundo:#fff;--texto:#15181d;--suave:#59616d;--linha:#d9dde3;--faixa:#f1f2f4;--link:#1a50b0}
+@media(prefers-color-scheme:dark){:root{--fundo:#111418;--texto:#f3f4f6;--suave:#a9b1bd;--linha:#363c45;--faixa:#1d2126;--link:#8fb5ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+header{background:#111418;color:#f3f4f6}
+header div,main,footer div{max-width:720px;margin:0 auto;padding-left:20px;padding-right:20px}
+header div{display:flex;align-items:center;gap:12px;padding-top:18px;padding-bottom:18px}
+header svg{width:36px;height:36px;fill:#b8ff2c}
+header span{font:700 26px/1 "Barlow Condensed",sans-serif}
+main{padding-top:36px;padding-bottom:48px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-wrap:balance}
+h1{font-size:44px;line-height:1.05;margin:0 0 8px}
+h2{font-size:28px;line-height:1.15;margin:44px 0 8px}
+p,ul,ol{margin:0 0 14px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.suave{color:var(--suave)}
+.botao{display:inline-block;padding:13px 20px;border-radius:14px;background:var(--texto);color:var(--fundo);font-weight:700;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--linha)}
+th{color:var(--suave);font-weight:600}
+footer{background:var(--faixa)}
+footer div{padding-top:20px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:6px 24px}
+@media(max-width:560px){h1{font-size:38px}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{display:block;padding:14px 0;border-bottom:1px solid var(--linha)}
+ td{display:block;padding:0;border:0}
+ td:first-child{font-weight:700}
+ td[data-t]::before{content:attr(data-t) ": ";color:var(--suave)}}

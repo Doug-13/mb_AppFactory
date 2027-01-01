@@ -6,6 +6,8 @@ import {Button,Field,Page,Txt,errorText,useDialog} from '../ui';
 import {useLeaveGuard,useNav} from '../nav';
 import {useStore} from '../store';
 import {fullDate} from '../format';
+import {hasConsent} from '@appfactory/training/consent';
+import {ConsentPage} from '../Privacy';
 
 const LIMIT:Partial<Record<MetricKey,number>>={weight:400,fat:80};
 export function MeasureForm(){
@@ -14,6 +16,7 @@ export function MeasureForm(){
   const filled=Object.values(values).some(v=>v?.trim());
   useLeaveGuard(filled,()=>show({title:'Sair sem salvar?',text:'As medidas digitadas serão perdidas.',confirm:'Descartar medidas',cancel:'Continuar',danger:true,onConfirm:leave}));
   if(!student)return null;
+  if(!hasConsent(student))return <ConsentPage onBack={back}/>;
   async function save(){
     const parsed:Measure['values']={},bad:typeof errors={};
     for(const m of METRICS){try{const n=parseNumber(values[m.key]??'',LIMIT[m.key]??300);if(n===0)throw new Error('Informe um valor maior que zero.');if(n!==null)parsed[m.key]=n;}catch(e){bad[m.key]=errorText(e);}}

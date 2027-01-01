@@ -7,6 +7,7 @@ import {readJson,writeJson} from '@appfactory/database';
 import {Button,Page,Txt,useDialog} from '../ui';
 import {LogoMark} from '../Logo';
 import {useStore} from '../store';
+import {MIN_AGE,PolicyLink} from '../Privacy';
 import {BRAND,NightArea,useTheme} from '../theme';
 
 const KEY='treino-pro:signin:v2';
@@ -43,7 +44,8 @@ function Content({onSkip}:{onSkip:()=>void}){
           <GoogleButton busy={busy} onPress={()=>void enter()}/>
           <Button title="Continuar sem conta" kind="secondary" disabled={busy} onPress={warn}/>
         </View>
-        <Txt v="small" muted style={{marginTop:12}}>{index.mode?'O que você já registrou neste aparelho vai junto para a conta.':'A mesma conta vale para todos os nossos apps.'}</Txt>
+        <Txt v="small" muted style={{marginTop:12}}>{index.mode?'O que você já registrou neste aparelho vai junto para a conta.':'A mesma conta vale para todos os nossos apps.'} Para maiores de {MIN_AGE} anos.</Txt>
+        <PolicyLink/>
       </View>
     </ScrollView>
   </View>;

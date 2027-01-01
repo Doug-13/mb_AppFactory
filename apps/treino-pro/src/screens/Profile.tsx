@@ -26,6 +26,6 @@ export function Profile({create}:{create:boolean}){
     <Field label="Objetivo" value={f.goal} maxLength={200} placeholder="Ex.: ganhar força" onChangeText={goal=>setF({...f,goal})}/>
     <Field label="Altura" suffix="cm" value={f.height} maxLength={5} keyboardType="decimal-pad" placeholder="Ex.: 172" error={error||undefined} onChangeText={height=>{setError('');setF({...f,height});}}/>
     <Field label={coach&&!mine?'Observações do professor':'Observações'} value={f.notes} maxLength={1000} multiline placeholder="Ex.: lesão, restrição, horário" onChangeText={notes=>setF({...f,notes})}/>
-    <Txt v="small" muted>As observações não vão no código de envio.</Txt>
+    <Txt v="small" muted>As observações não vão no código de envio.{coach&&!mine?' Anote lesões e restrições só com autorização do aluno.':''}</Txt>
   </Page>;
 }

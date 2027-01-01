@@ -21,7 +21,7 @@ export function Progress(){
   const sessions=[...student.sessions].sort((a,b)=>b.finishedAt-a.finishedAt),activities=activitiesOf(student);
   const history=[...sessions.map(s=>({at:s.finishedAt,s,a:null})),...activities.map(a=>({at:a.at,s:null,a}))].sort((a,b)=>b.at-a.at);
   const report=yearReport(student,reportYears(student)[0]!);
-  const send=()=>{try{setMessage(`Oi! Esta é minha evolução no Treino Pro.\n\nNo app, abra meu cadastro, toque em Evolução, Receber do aluno, e cole esta mensagem inteira:\n\n${encodeProgress(student)}`);}catch(e){show({title:'Ainda não dá para enviar',text:errorText(e)});}};
+  const send=()=>{try{setMessage(`Oi! Esta é minha evolução no TrainingUp.\n\nNo app, abra meu cadastro, toque em Evolução, Receber do aluno, e cole esta mensagem inteira:\n\n${encodeProgress(student)}`);}catch(e){show({title:'Ainda não dá para enviar',text:errorText(e)});}};
   const exchange=<>{coach?<Button title="Receber do aluno" kind="secondary" icon="download-outline" onPress={()=>setReceive(true)}/>:history.length>0&&<Button title="Enviar ao professor" kind="secondary" icon="paper-plane-outline" onPress={send}/>}
     {message!==''&&<SendSheet title="Enviar evolução" intro="Seu professor recebe suas medidas os 12 treinos e as 20 atividades mais recentes." message={message} onClose={()=>setMessage('')}/>}{receive&&<ReceiveSheet onClose={()=>setReceive(false)}/>}</>;
   const log=<Button title="Lançar atividade" kind="secondary" icon="add" onPress={()=>push({name:'activity'})}/>;

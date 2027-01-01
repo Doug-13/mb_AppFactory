@@ -158,7 +158,7 @@ function weeklyCounts(sessions, weeks, now = Date.now()) {
 function metricHistory(measures, k) { return measures.filter(m=>m.values[k]!==undefined).map(m=>({at:m.at,value:m.values[k]})).sort((a,b)=>a.at-b.at); }
 function bmi(weight, heightCm) { const h=heightCm/100; return Math.round(weight/(h*h)*10)/10; }
 
-// Código de troca: TREINOPRO1.<json em base64url>.<verificador>
+// Código de troca: TRAININGUP1.<json em base64url>.<verificador>. TREINOPRO1 é o começo usado antes da troca de nome, e ainda é aceito.
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 function toBase64(text) {
   const bytes = unescape(encodeURIComponent(text));
@@ -177,7 +177,7 @@ function fromBase64(text) {
   return decodeURIComponent(escape(out));
 }
 function checksum(text) { let h=5381; for (let i=0;i<text.length;i++) h=(h*33^text.charCodeAt(i))>>>0; return h.toString(36); }
-function pack(data) { const body=toBase64(JSON.stringify(data)); return 'TREINOPRO1.'+body+'.'+checksum(body); }
+function pack(data) { const body=toBase64(JSON.stringify(data)); return 'TRAININGUP1.'+body+'.'+checksum(body); }
 
 const packMeasures = list => [...list].sort((a,b)=>b.at-a.at).slice(0,24).map(m=>[m.id,m.at,METRICS.map(x=>m.values[x.key]??0)]);
 function encodePlan(s) {
@@ -199,8 +199,8 @@ const TIME = 8640000000000000;
 const readMeasures = v => list(v,24).map(m=>{ list(m,3); const values={}; list(m[2],METRICS.length).forEach((x,i)=>{ if (num(x,999)>0) values[METRICS[i].key]=x; }); return {id:str(m[0],40),at:num(m[1],TIME),values}; });
 const readActivities = v => list(v,20).map(a=>{list(a,8);return {id:str(a[0],40),kind:str(a[1],20),name:str(a[2],40),at:num(a[3],TIME),seconds:num(a[4],86400),km:a[5]===null?null:num(a[5],MAX_KM),level:Math.round(num(a[6],9)),note:str(a[7],300)};});
 function decodeCode(text) {
-  const match = /TREINOPRO1\.([A-Za-z0-9_-]+)\.([0-9a-z]+)/.exec(String(text));
-  if (!match) throw new Error('Não encontrei um código do Treino Pro neste texto. Copie a mensagem inteira que você recebeu.');
+  const match = /(?:TRAININGUP1|TREINOPRO1)\.([A-Za-z0-9_-]+)\.([0-9a-z]+)/.exec(String(text));
+  if (!match) throw new Error('Não encontrei um código do TrainingUp neste texto. Copie a mensagem inteira que você recebeu.');
   if (checksum(match[1])!==match[2]) throw invalid();
   let d;
   try { d=JSON.parse(fromBase64(match[1])); } catch { throw invalid(); }

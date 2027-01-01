@@ -1,6 +1,6 @@
-# Treino Pro
+# TrainingUp
 
-![Telas do Treino Pro com dados de exemplo](imagens/treino-pro.png)
+![Telas do TrainingUp com dados de exemplo](imagens/trainingup.png)
 
 Substitui a ficha de papel da academia. Funciona sem internet. O login guarda o histórico na conta e pode ser dispensado, com aviso de perda (veja [CONTA.md](CONTA.md)).
 
@@ -29,7 +29,7 @@ O logo é um T formado por uma barra com anilhas. O original está em `apps/trei
 - O histórico de cargas é ligado ao nome do exercício, por isso sobrevive à troca do treino.
 
 ## Professor e aluno em aparelhos diferentes
-O professor envia uma mensagem com um código (`TREINOPRO1...`) pelo WhatsApp ou outro app. O aluno cola a mensagem e recebe treinos e medidas. O aluno pode devolver a evolução do mesmo jeito (medidas e os 12 treinos mais recentes). O código é conferido na chegada, mas **não é criptografado**: quem tiver a mensagem consegue ler os dados. As observações do professor não vão no código.
+O professor envia uma mensagem com um código (`TRAININGUP1...`) pelo WhatsApp ou outro app. O aluno cola a mensagem e recebe treinos e medidas. O aluno pode devolver a evolução do mesmo jeito (medidas e os 12 treinos mais recentes). O código é conferido na chegada, mas **não é criptografado**: quem tiver a mensagem consegue ler os dados. As observações do professor não vão no código.
 
 ## Desenhos dos exercícios
 Os exercícios da lista têm desenho próprio, com o músculo principal em vermelho. São vetores originais, gerados pelo código em `packages/training/figures.js`, sem imagens de terceiros. Cada exercício guarda só a posição inicial e a final, e por isso o mesmo desenho aparece parado nas listas e em movimento durante o treino. Exercício criado pela pessoa mostra o corpo com o grupo muscular em destaque. Um professor deve revisar as posturas antes da publicação.
@@ -69,6 +69,9 @@ No modo professor, só o aviso de descanso funciona. Avisos enviados de fora, co
 ## Tema
 Ajustes tem Do aparelho, Claro e Escuro. A escolha fica salva no aparelho.
 
+## Nome
+O app se chamava Treino Pro até 1º de janeiro de 2027. O identificador na loja é `com.douglasmello.trainingup`. A pasta `apps/treino-pro`, as chaves dos dados (`treino-pro`) e o endereço de volta do login (`appfactory-treino-pro://conta`) continuam com o nome antigo de propósito: não aparecem para quem usa, e trocá-los perderia dados salvos ou quebraria o login.
+
 ## Dados
 Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<id>`) e um para o treino em andamento (`treino-pro:v1:active:<id>`). Todo aluno, treino, sessão e medida tem identificador próprio, e a troca por código junta registros sem duplicar. Para quem entra com uma conta, as chaves começam com `treino-pro:v1@<conta>`, e há mais um registro com o controle da cópia (`:sync`).
 
@@ -76,7 +79,7 @@ Um registro de índice (`treino-pro:v1`), um por aluno (`treino-pro:v1:student:<
 Cadastro de academias, equipe e vínculo opcional do aluno estão em [ACADEMIAS.md](ACADEMIAS.md). Matrículas, mensalidades, presença e agenda ficam para depois.
 
 ## Falta antes de publicar
-Nome definitivo, teste em aparelho Android real, política de privacidade e declaração do Health Connect. Anúncios: veja [ANUNCIOS.md](ANUNCIOS.md).
+Teste em aparelho Android real, política de privacidade e declaração do Health Connect. Anúncios: veja [ANUNCIOS.md](ANUNCIOS.md).
 
 ## Roteiro de aceitação
 1. Professor: cadastrar aluno, registrar medidas, usar o modelo A e B, editar um exercício e enviar.

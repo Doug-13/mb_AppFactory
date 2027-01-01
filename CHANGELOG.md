@@ -1,6 +1,7 @@
 # Changelog
 
 ## Não lançado
+- Treino Pro passa a se chamar **TrainingUp**, com o identificador `com.douglasmello.trainingup`. Os códigos entre professor e aluno começam com TRAININGUP1, e os antigos ainda são aceitos.
 - Novo pacote packages/account: conta única e opcional para todos os apps, com Google ou código por e-mail, pelo Supabase. No Treino Pro, o login é a entrada, com aviso para quem seguir sem conta (docs/CONTA.md).
 - Treino Pro: histórico salvo na conta e recuperado em outros aparelhos.
 - Novo app Treino Pro: alunos, medidas, treinos A a G em sequência, treino em andamento com descanso, histórico, gráficos e troca de dados entre professor e aluno por código.

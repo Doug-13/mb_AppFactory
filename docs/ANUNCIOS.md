@@ -1,8 +1,8 @@
 # Anúncios (AdMob)
 
-O pacote `packages/advertising` serve a qualquer app da fábrica. O Treino Pro é o primeiro a usar.
+O pacote `packages/advertising` serve a qualquer app da fábrica. O TrainingUp é o primeiro a usar.
 
-## Onde aparecem no Treino Pro
+## Onde aparecem no TrainingUp
 | Tela | Formato |
 |---|---|
 | Hoje, depois da dica do dia | nativo baixo |

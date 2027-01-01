@@ -15,7 +15,7 @@ import {SportIcon} from './Activities';
 
 const MONTH=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const rowLine=(r:Report['rows'][number])=>[plural(r.days,'dia','dias'),r.km?kmText(r.km):'',r.seconds>=60?duration(r.seconds):''].filter(Boolean).join(' · ');
-const message=(r:Report)=>[`Meu ${r.year} no Treino Pro`,'',`${plural(r.days,'dia ativo','dias ativos')}, ${duration(r.seconds)} em movimento.`,...(r.km?[`Distância total: ${kmText(r.km)}.`]:[]),...(r.steps?[`${formatNumber(r.steps.total)} passos, média de ${formatNumber(r.steps.average)} por dia.`]:[]),...(r.kcal?[`Cerca de ${kcalText(r.kcal)}, em estimativa.`]:[]),'',...r.rows.map(x=>`${x.name}: ${rowLine(x)}`)].join('\n');
+const message=(r:Report)=>[`Meu ${r.year} no TrainingUp`,'',`${plural(r.days,'dia ativo','dias ativos')}, ${duration(r.seconds)} em movimento.`,...(r.km?[`Distância total: ${kmText(r.km)}.`]:[]),...(r.steps?[`${formatNumber(r.steps.total)} passos, média de ${formatNumber(r.steps.average)} por dia.`]:[]),...(r.kcal?[`Cerca de ${kcalText(r.kcal)}, em estimativa.`]:[]),'',...r.rows.map(x=>`${x.name}: ${rowLine(x)}`)].join('\n');
 
 export function YearReport(){
   const {index,student}=useStore();const {back,push}=useNav();const t=useTheme();const [send,setSend]=useState(false);

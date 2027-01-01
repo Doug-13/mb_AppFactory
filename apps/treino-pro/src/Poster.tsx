@@ -38,7 +38,7 @@ export const Poster=forwardRef<View,Props>(function Poster({post,shown,lines,hig
       {'letter' in theme?<T size={640} bold>{theme.letter}</T>:'icon' in theme?<MaterialCommunityIcons allowFontScaling={false} name={theme.icon as React.ComponentProps<typeof MaterialCommunityIcons>['name']} size={px(440)} color={accent}/>:<LogoMark size={px(380)} color={accent}/>}
     </View>}
     <View style={{position:'absolute',left:px(72),right:px(72),top:px(f.top),flexDirection:'row',alignItems:'center',gap:px(20)}}>
-      <LogoMark size={px(76)} color={accent}/><T size={54} bold style={{flex:1}}>Treino Pro</T>{date&&post.date!==''&&<T size={36} semi>{post.date}</T>}
+      <LogoMark size={px(76)} color={accent}/><T size={54} bold style={{flex:1}}>TrainingUp</T>{date&&post.date!==''&&<T size={36} semi>{post.date}</T>}
     </View>
     <View onLayout={x=>setTall(x.nativeEvent.layout.height)} style={{position:'absolute',left:px(72),right:px(72),bottom:px(f.bottom),gap:px(28),transformOrigin:'bottom left',transform:[{scale:fit}]}}>
       <View>

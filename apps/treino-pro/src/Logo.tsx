@@ -13,4 +13,4 @@ export function LogoMark({size,color=BRAND.fill}:{size:number;color?:string}){
     <Path d="M448 318H576V772L448 862Z"/>
   </G></Svg>;
 }
-export function Wordmark(){return <View accessible accessibilityLabel="Treino Pro" style={{flexDirection:'row',alignItems:'center',gap:10}}><LogoMark size={36}/><Txt style={{fontFamily:display.bold,fontSize:28,lineHeight:32}} color="#FFFFFF">Treino <Txt style={{fontFamily:display.bold,fontSize:28,lineHeight:32}} color={BRAND.fill}>Pro</Txt></Txt></View>;}
+export function Wordmark(){return <View accessible accessibilityLabel="TrainingUp" style={{flexDirection:'row',alignItems:'center',gap:10}}><LogoMark size={36}/><Txt style={{fontFamily:display.bold,fontSize:28,lineHeight:32}} color="#FFFFFF">Training<Txt style={{fontFamily:display.bold,fontSize:28,lineHeight:32}} color={BRAND.fill}>Up</Txt></Txt></View>;}

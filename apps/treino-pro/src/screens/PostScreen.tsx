@@ -36,7 +36,7 @@ export function PostScreen({source}:{source:PostSource}){
     if(busy)return;setBusy(true);
     try{
       const p=await(from==='camera'?takePhoto():pickPhoto());
-      if(p==='denied')show({title:'A câmera não foi liberada',text:'Libere a câmera para o Treino Pro nos ajustes do aparelho ou escolha uma foto da galeria.',confirm:'Abrir ajustes',cancel:'Agora não',onConfirm:()=>void Linking.openSettings().catch(()=>{})});
+      if(p==='denied')show({title:'A câmera não foi liberada',text:'Libere a câmera para o TrainingUp nos ajustes do aparelho ou escolha uma foto da galeria.',confirm:'Abrir ajustes',cancel:'Agora não',onConfirm:()=>void Linking.openSettings().catch(()=>{})});
       else if(p){setPhoto(p);setFocus('0.5');}
     }catch(e){show({title:from==='camera'?'Não foi possível abrir a câmera':'Não foi possível abrir a foto',text:from==='camera'?'Tire a foto com a câmera do aparelho e escolha em Galeria.':errorText(e)});}
     setBusy(false);

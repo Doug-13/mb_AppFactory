@@ -1,4 +1,5 @@
 'use strict';
+const {latest}=require('./consent');
 const {mergeSteps}=require('./steps');
 /** Divide os dados do TrainingUp em registros pequenos para a conta, e monta de volta. */
 function toRecords({mode,ownerName,soloId,students}){
@@ -42,7 +43,8 @@ const last=s=>s.sessions.reduce((m,x)=>Math.max(m,x.finishedAt),0);
 function mergeStudent(a,b){
   const workouts=!a.workouts.length||(b.workouts.length&&last(b)>last(a))?b.workouts:a.workouts;
   const notes=!a.notes||a.notes===b.notes?b.notes:b.notes?a.notes+'\n'+b.notes:a.notes;
-  return {...a,coachRef:a.coachRef??b.coachRef,name:a.name||b.name,goal:a.goal||b.goal,height:a.height??b.height,notes,workouts,sessions:union(a.sessions,b.sessions),measures:union(a.measures,b.measures),activities:union(a.activities??[],b.activities??[]),steps:mergeSteps(a.steps,b.steps)};
+  const consent=latest(a.consent,b.consent);
+  return {...a,...(consent&&{consent}),coachRef:a.coachRef??b.coachRef,name:a.name||b.name,goal:a.goal||b.goal,height:a.height??b.height,notes,workouts,sessions:union(a.sessions,b.sessions),measures:union(a.measures,b.measures),activities:union(a.activities??[],b.activities??[]),steps:mergeSteps(a.steps,b.steps)};
 }
 /** Junta à conta o que a pessoa já tinha no aparelho. Repetir não duplica nada. */
 function combine(base,extra){

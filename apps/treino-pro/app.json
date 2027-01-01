@@ -43,7 +43,12 @@
           "color": "#B8FF2C"
         }
       ],
-      "react-native-health-connect",
+      [
+        "@appfactory/steps/plugin",
+        {
+          "policy": "https://doug-13.github.io/mb_AppFactory/trainingup/privacidade.html"
+        }
+      ],
       [
         "react-native-google-mobile-ads",
         {

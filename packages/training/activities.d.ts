@@ -14,6 +14,7 @@ export function speedOf(km:number|null|undefined,seconds:number):number;
 export function isCardio(e:{timed:boolean;group:string}):boolean;
 export function hasDistance(e:{name:string;timed:boolean;group:string}):boolean;
 export function sessionParts(s:Session):{cardio:number;strength:number};
+export function sessionSeconds(s:Session):number;
 export function sessionKcal(s:Session,kg:number|null):number|null;
 export function sessionKm(s:Session):number;
 export function reportYears(s:Student,now?:number):number[];

@@ -1,9 +1,12 @@
 # Privacidade
 
 ## Páginas
-Ficam em `site/trainingup/`: `privacidade.html` (política) e `excluir-conta.html` (exclusão de conta e dados, exigida pelo Google Play). Os endereços planejados usam o GitHub Pages e estão em `apps/treino-pro/privacy.json`. **Ainda não foram publicadas**: até lá, os links do app não abrem.
+Ficam em `site/trainingup/`: `privacidade.html` (política) e `excluir-conta.html` (exclusão de conta e dados, exigida pelo Google Play). Estão no ar pelo GitHub Pages, e os endereços ficam em `apps/treino-pro/privacy.json`:
 
-Para publicar, o dono do repositório precisa aprovar o texto e ligar o Pages. Se o endereço mudar, troque em `privacy.json` e em `app.json`. Um teste confere se os dois batem. Ao mudar a política, atualize a data no início.
+- https://doug-13.github.io/mb_AppFactory/trainingup/privacidade.html
+- https://doug-13.github.io/mb_AppFactory/trainingup/excluir-conta.html
+
+O Pages publica o branch `gh-pages`, que tem só o conteúdo de `site/`. Não apague esse branch: o app e a Play Store dependem dele. Ao mudar uma página, edite em `site/` e leve a mudança para lá. Ao mudar a política, atualize também a data no início. Se o endereço mudar, troque em `privacy.json` e em `app.json`. Um teste confere se os dois batem.
 
 ## Onde o app mostra a política
 - No login, junto da idade mínima, e em Ajustes, Onde ficam os dados.

@@ -1,13 +1,14 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {BackHandler,Pressable,ScrollView,StatusBar,Text,View} from 'react-native';
+import {Animated,BackHandler,Image,Platform,Pressable,ScrollView,StatusBar,StyleSheet,Text,View,useWindowDimensions} from 'react-native';
+import type {ImageSourcePropType} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import Svg,{Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
 import {applyPlan,newId,templateAB} from '@appfactory/training';
 import {authorize} from '@appfactory/training/consent';
 import type {PlanPayload,Workout} from '@appfactory/training';
 import {Button,Card,Field,Icon,Page,Plate,Stepper,Txt,errorText,useDialog} from '../ui';
 import type {IconName} from '../ui';
-import {MovingFigure} from '../Figure';
-import {LogoMark,Wordmark} from '../Logo';
+import {Wordmark} from '../Logo';
 import {useNav} from '../nav';
 import {useReminders} from '../reminders';
 import {useStore} from '../store';
@@ -52,8 +53,8 @@ export function Welcome(){
   if(step==='intro')return <NightArea value={true}><Intro onDone={()=>setStep('role')}/></NightArea>;
   if(step==='role')return <Page onBack={goBack}>
     <Txt v="title">Como você vai usar o app?</Txt>
-    <Choice icon="person" title="Vou treinar" text="Acompanhe seu treino, com ou sem professor." onPress={()=>{setSolo(true);setStep('name');}}/>
-    <Choice icon="people" title="Sou professor ou academia" text="Cadastre alunos, registre medidas e monte os treinos." onPress={()=>{setSolo(false);setStep('name');}}/>
+    <Choice photo={PHOTOS.student} icon="person" title="Vou treinar" text="Acompanhe seu treino, com ou sem professor." onPress={()=>{setSolo(true);setStep('name');}}/>
+    <Choice photo={PHOTOS.coach} icon="people" title="Sou professor ou academia" text="Cadastre alunos, registre medidas e monte os treinos." onPress={()=>{setSolo(false);setStep('name');}}/>
     <Txt muted>Dá para trocar depois, em Ajustes.</Txt>
   </Page>;
   if(step==='name')return <Page onBack={goBack} right={solo?<Progress at={1}/>:undefined} footer={<Button title="Continuar" disabled={!name.trim()} onPress={()=>setStep(solo?'plan':'coach')}/>}>
@@ -89,48 +90,80 @@ function PlanStep({start,received,onBack,onPick,onReceive,onNext}:{start:Start|n
   </Page>;
 }
 
+// Origem e licença de cada foto: docs/FOTOS.md.
+const PHOTOS={
+  plan:require('../../assets/fotos/ficha.jpg') as ImageSourcePropType,
+  train:require('../../assets/fotos/treino.jpg') as ImageSourcePropType,
+  growth:require('../../assets/fotos/evolucao.jpg') as ImageSourcePropType,
+  student:require('../../assets/fotos/aluno.jpg') as ImageSourcePropType,
+  coach:require('../../assets/fotos/professor.jpg') as ImageSourcePropType,
+};
 const SLIDES=[
-  {title:'Sua ficha de treino, agora no celular',text:'Chega de papel. Seus treinos A e B ficam sempre com você.'},
-  {title:'Abra o app e treine',text:'Ele mostra o treino do dia, o movimento de cada exercício e a carga da última vez.'},
-  {title:'Veja sua evolução',text:'Cargas, medidas e frequência em gráficos simples, treino após treino.'},
+  {photo:PHOTOS.plan,title:'Sua ficha de treino, agora no celular',text:'Chega de papel. Seus treinos A e B ficam sempre com você.'},
+  {photo:PHOTOS.train,title:'Abra o app e treine',text:'Ele mostra o treino do dia, o movimento de cada exercício e a carga da última vez.'},
+  {photo:PHOTOS.growth,title:'Veja sua evolução',text:'Cargas, medidas e frequência em gráficos simples, treino após treino.'},
 ];
 function Intro({onDone}:{onDone:()=>void}){
-  const t=useTheme();const inset=useSafeAreaInsets();
+  const t=useTheme();const inset=useSafeAreaInsets();const win=useWindowDimensions();
   const [size,setSize]=useState({w:0,h:0});const [at,setAt]=useState(0);const pager=useRef<ScrollView>(null);const last=at===SLIDES.length-1;
-  const small=size.h<440,art=Math.min(260,Math.max(110,size.h*(small?.36:.42)));
+  const x=useRef(new Animated.Value(0)).current;
+  // Deitado, a foto fica à direita e o texto à esquerda.
+  const wide=win.width>win.height,half=wide?'50%':'100%',small=size.h<440;
   const next=()=>{if(last)onDone();else{pager.current?.scrollTo({x:size.w*(at+1),animated:true});}};
-  return <View style={{flex:1,backgroundColor:BRAND.ink,paddingTop:inset.top,paddingBottom:inset.bottom,paddingLeft:inset.left,paddingRight:inset.right}}>
+  return <View style={{flex:1,backgroundColor:BRAND.ink}}>
     <StatusBar barStyle="light-content"/>
-    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingLeft:24,paddingRight:12,minHeight:64}}>
-      <Wordmark/>
-      <Pressable accessibilityRole="button" accessibilityLabel="Pular apresentação" onPress={onDone} style={{minHeight:48,minWidth:64,alignItems:'center',justifyContent:'center'}}><Txt style={{fontWeight:'600'}}>Pular</Txt></Pressable>
+    <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={wide?{position:'absolute',top:0,bottom:0,right:0,width:'50%'}:{position:'absolute',top:0,left:0,right:0,height:'70%'}}>
+      {size.w>0&&SLIDES.map((s,i)=><Animated.Image key={i} source={s.photo} resizeMode="cover" fadeDuration={0} style={[StyleSheet.absoluteFill,{width:'100%',height:'100%',opacity:i===0?1:x.interpolate({inputRange:[size.w*(i-1),size.w*i],outputRange:[0,1],extrapolate:'clamp'})}]}/>)}
+      <Fade wide={wide}/>
     </View>
-    <View style={{flex:1}} onLayout={e=>setSize({w:e.nativeEvent.layout.width,h:e.nativeEvent.layout.height})}>
-      {size.w>0&&<ScrollView key={size.w} ref={pager} horizontal pagingEnabled showsHorizontalScrollIndicator={false} contentOffset={{x:size.w*at,y:0}} scrollEventThrottle={32} onScroll={e=>setAt(Math.round(e.nativeEvent.contentOffset.x/size.w))}>
-        {SLIDES.map((s,i)=><ScrollView key={i} style={{width:size.w}} contentContainerStyle={{minHeight:size.h,paddingHorizontal:28,paddingVertical:small?4:16,gap:small?14:28,justifyContent:'center'}} accessibilityElementsHidden={i!==at} importantForAccessibility={i===at?'auto':'no-hide-descendants'}>
-          <View style={{height:art,alignItems:'center',justifyContent:'center'}}>{i===0?<PlatesArt size={art}/>:i===1?<MovingFigure name="Puxada frontal" group="Costas" size={art}/>:<GrowthArt size={art}/>}</View>
-          <View style={{gap:10,maxWidth:520,width:'100%',alignSelf:'center'}}><Txt v="title" style={small?{fontSize:34,lineHeight:36}:{fontSize:44,lineHeight:46}}>{s.title}</Txt><Txt muted style={small?undefined:{fontSize:18,lineHeight:26}}>{s.text}</Txt></View>
-        </ScrollView>)}
-      </ScrollView>}
-    </View>
-    <View style={{paddingHorizontal:24,paddingBottom:20,paddingTop:8,gap:18,maxWidth:568,width:'100%',alignSelf:'center'}}>
-      <View accessible accessibilityLabel={`Tela ${at+1} de ${SLIDES.length}`} style={{flexDirection:'row',gap:8,justifyContent:'center'}}>{SLIDES.map((_,i)=><View key={i} style={{width:i===at?28:8,height:8,borderRadius:4,backgroundColor:i===at?BRAND.fill:t.border}}/>)}</View>
-      <Button title={last?'Começar':'Continuar'} fill={BRAND.fill} ink={BRAND.ink} onPress={next}/>
+    <View style={{flex:1,paddingTop:inset.top,paddingBottom:inset.bottom,paddingLeft:inset.left,paddingRight:inset.right}}>
+      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingLeft:24,paddingRight:12,minHeight:64}}>
+        <Wordmark/>
+        <Pressable accessibilityRole="button" accessibilityLabel="Pular apresentação" onPress={onDone} style={{minHeight:48,minWidth:64,alignItems:'center',justifyContent:'center'}}><Txt style={{fontWeight:'600'}}>Pular</Txt></Pressable>
+      </View>
+      <View style={{flex:1}} onLayout={e=>setSize({w:e.nativeEvent.layout.width,h:e.nativeEvent.layout.height})}>
+        {size.w>0&&<Animated.ScrollView key={size.w} ref={pager} horizontal pagingEnabled showsHorizontalScrollIndicator={false} contentOffset={{x:size.w*at,y:0}} scrollEventThrottle={16} onScroll={Animated.event([{nativeEvent:{contentOffset:{x}}}],{useNativeDriver:Platform.OS!=='web',listener:(e:{nativeEvent:{contentOffset:{x:number}}})=>setAt(Math.round(e.nativeEvent.contentOffset.x/size.w))})}>
+          {SLIDES.map((s,i)=><ScrollView key={i} style={{width:size.w}} contentContainerStyle={{minHeight:size.h,paddingHorizontal:24,paddingVertical:small?4:16,justifyContent:wide?'center':'flex-end'}} accessibilityElementsHidden={i!==at} importantForAccessibility={i===at?'auto':'no-hide-descendants'}>
+            <View style={{width:half,paddingRight:wide?24:0}}><View style={{gap:small?8:12,maxWidth:520,width:'100%',alignSelf:wide?'flex-start':'center'}}>
+              {!small&&<Piece at={i}/>}
+              <Txt v="title" style={small?{fontSize:34,lineHeight:36}:{fontSize:44,lineHeight:46}}>{s.title}</Txt>
+              <Txt color="#C9CFD8" style={small?undefined:{fontSize:18,lineHeight:26}}>{s.text}</Txt>
+            </View></View>
+          </ScrollView>)}
+        </Animated.ScrollView>}
+      </View>
+      <View style={{width:half,paddingHorizontal:24,paddingBottom:20,paddingTop:8}}><View style={{gap:18,maxWidth:520,width:'100%',alignSelf:wide?'flex-start':'center'}}>
+        <View accessible accessibilityLabel={`Tela ${at+1} de ${SLIDES.length}`} style={{flexDirection:'row',gap:8}}>{SLIDES.map((_,i)=><View key={i} style={{width:i===at?28:8,height:8,borderRadius:4,backgroundColor:i===at?BRAND.fill:t.muted}}/>)}</View>
+        <Button title={last?'Começar':'Continuar'} fill={BRAND.fill} ink={BRAND.ink} onPress={next}/>
+      </View></View>
     </View>
   </View>;
 }
-function PlatesArt({size}:{size:number}){
-  const p=size*.44;
-  return <View style={{alignItems:'center',gap:size*.05}}><LogoMark size={size*.5}/><View style={{flexDirection:'row',alignItems:'center'}}><Plate letter="A" size={p}/><View style={{width:size*.12,height:8,backgroundColor:'#59616D'}}/><Plate letter="B" size={p}/></View></View>;
+/** A foto escurece até a cor do fundo, para o texto ter sempre contraste. No Android, offset precisa ser número. */
+function Fade({wide}:{wide:boolean}){
+  return <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+    <Defs>
+      <LinearGradient id="topo" x1="0" y1="0" x2="0" y2="1"><Stop offset={0} stopColor={BRAND.ink} stopOpacity={.8}/><Stop offset={.24} stopColor={BRAND.ink} stopOpacity={0}/></LinearGradient>
+      <LinearGradient id="fundo" x1="0" y1="0" x2={wide?'1':'0'} y2={wide?'0':'1'}><Stop offset={wide?0:.42} stopColor={BRAND.ink} stopOpacity={wide?1:0}/><Stop offset={wide?.4:.78} stopColor={BRAND.ink} stopOpacity={wide?0:.86}/><Stop offset={1} stopColor={BRAND.ink} stopOpacity={wide?0:1}/></LinearGradient>
+    </Defs>
+    <Rect width="100%" height="100%" fill="url(#topo)"/><Rect width="100%" height="100%" fill="url(#fundo)"/>
+  </Svg>;
 }
-function GrowthArt({size}:{size:number}){
-  return <View style={{flexDirection:'row',alignItems:'flex-end',gap:size*.05,height:size*.9}}>{[.3,.38,.52,.66,.8,1].map((h,i)=><View key={i} style={{width:size*.13,height:size*.9*h,borderRadius:8,backgroundColor:i===5?BRAND.fill:'#363C45'}}/>)}</View>;
+/** Um pedaço do app sobre cada foto: as anilhas dos treinos, um exercício e o gráfico. */
+function Piece({at}:{at:number}){
+  return <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{height:56,flexDirection:'row',alignItems:'center'}}>
+    {at===0?<><Plate letter="A" size={56}/><View style={{width:16,height:6,backgroundColor:'#A9B1BD'}}/><Plate letter="B" size={56}/></>
+    :at===1?<View style={{flexDirection:'row',alignItems:'center',gap:14,height:56,paddingHorizontal:16,borderRadius:16,backgroundColor:'#1D2126'}}><Icon name="checkmark-circle" size={26} color={BRAND.fill}/><Txt v="strong">Rosca alternada</Txt><Txt v="number" color={BRAND.fill}>12 x 14 kg</Txt></View>
+    :<View style={{flexDirection:'row',alignItems:'flex-end',gap:6,height:56}}>{[.3,.38,.52,.66,.8,1].map((h,i)=><View key={i} style={{width:16,height:56*h,borderRadius:4,backgroundColor:i===5?BRAND.fill:'#7A828E'}}/>)}</View>}
+  </View>;
 }
 
 function Progress({at}:{at:number}){const t=useTheme();return <View accessible accessibilityLabel={`Passo ${at} de 3`} style={{flexDirection:'row',gap:6,paddingRight:12}}>{[1,2,3].map(i=><View key={i} style={{width:22,height:6,borderRadius:3,backgroundColor:i<=at?t.text:t.border}}/>)}</View>;}
-function Choice({icon,title,text,on,onPress}:{icon:IconName;title:string;text:string;on?:boolean;onPress:()=>void}){
-  const t=useTheme();
-  return <Card label={title} onPress={onPress} style={{flexDirection:'row',alignItems:'center',gap:16,borderWidth:2,borderColor:on?t.text:t.surface}}><Icon name={icon} size={28}/><View style={{flex:1,gap:2}}><Txt v="strong">{title}</Txt><Txt v="small" muted>{text}</Txt></View><Icon name={on===undefined?'chevron-forward':on?'checkmark-circle':'ellipse-outline'} color={on?t.text:t.muted}/></Card>;
+function Choice({icon,title,text,on,photo,onPress}:{icon:IconName;title:string;text:string;on?:boolean;photo?:ImageSourcePropType;onPress:()=>void}){
+  const t=useTheme();const row={flexDirection:'row',alignItems:'center',gap:16} as const;
+  const body=<><Icon name={icon} size={28}/><View style={{flex:1,gap:2}}><Txt v="strong">{title}</Txt><Txt v="small" muted>{text}</Txt></View><Icon name={on===undefined?'chevron-forward':on?'checkmark-circle':'ellipse-outline'} color={on?t.text:t.muted}/></>;
+  if(photo)return <Card label={title} onPress={onPress} style={{padding:0,gap:0,overflow:'hidden'}}><Image source={photo} resizeMode="cover" fadeDuration={0} accessible={false} style={{width:'100%',height:150}}/><View style={[row,{padding:18}]}>{body}</View></Card>;
+  return <Card label={title} onPress={onPress} style={[row,{borderWidth:2,borderColor:on?t.text:t.surface}]}>{body}</Card>;
 }
 function Guide({icon,title,text}:{icon:IconName;title:string;text:string}){
   const t=useTheme();

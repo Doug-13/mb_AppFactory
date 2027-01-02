@@ -11,7 +11,9 @@ Substitui a ficha de papel da academia. Funciona sem internet. O login guarda o 
 O modo pode ser trocado em Ajustes sem perder dados.
 
 ## Primeira abertura
-Três telas de apresentação, que podem ser puladas, e a escolha entre aluno e professor.
+![Apresentação com fotos](imagens/onboarding.png)
+
+Três telas de apresentação com fotos, que podem ser puladas, e a escolha entre aluno e professor. Com o celular deitado, a foto fica ao lado do texto. Origem e licença das fotos: [FOTOS.md](FOTOS.md).
 - **Aluno:** nome e objetivo, como começar (receber do professor, modelo A e B ou do zero) e dias de treino com lembrete.
 - **Professor ou academia:** nome, resumo em três passos e atalho para cadastrar o primeiro aluno.
 
